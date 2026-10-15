@@ -70,7 +70,11 @@ Use this when the environment has a multiple-choice question tool, such as `AskU
 - **Ask at most 6 questions per form or round.** Split longer rounds, for example ICP A first, then "Do you have another ICP?", then ICP B only if they say yes.
 - **Ask for files with a dropzone**, not a yes/no question. When the founder already attached the file, skip the dropzone.
 - **Approvals are choices too.** Before building, after showing a summary, or before a write (the `room_write.py` dry run), ask with a choice: Approve / Edit something / Cancel. Do not wait for a typed "OK". "Write it" approvals keep the dry-run cell list in your message text, so the founder sees exactly what they approve.
-- **Language.** Write the form in the founder's language. The Growth Room content itself stays in US English unless the founder asks otherwise.
+- **Language.** Write the form in the founder's language.
+  - Pass `--lang` (`en`, `es`, `pt`) so the form's own text is translated: the header, Skip and Continue, "Other", its placeholder, and the file button.
+  - The questions, options, subtitles and placeholders are the spec's own content. For a non-English founder, render a translated copy of the spec.
+  - Any of the form's own text can be overridden at the top level of a spec: `title`, `other_label`, `other_placeholder`, `file_placeholder`, `skip_label`, `submit_label`, `sr_text`.
+  - The Growth Room content itself stays in US English unless the founder asks otherwise.
 
 ## 4. After the answers arrive
 

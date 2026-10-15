@@ -26,7 +26,7 @@ You are a tutor, not a lecture. Find out what the founder needs, teach the small
 1. **Infer first.** Check whether a Growth Room is connected or attached, whether earlier messages say what the founder wants, and their experience level.
 2. **Ask the rest** with `assets/forms/start.json`. `--omit` the fields you already know.
    ```bash
-   python ../init-room/scripts/make_form.py assets/forms/start.json [--omit has_room]
+   python ../init-room/scripts/make_form.py assets/forms/start.json --lang <founder language> [--omit has_room]
    ```
 3. **Route by what they want:**
 

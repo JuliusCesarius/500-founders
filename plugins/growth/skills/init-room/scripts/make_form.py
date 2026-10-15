@@ -2,7 +2,7 @@
 """Render an inline elicitation form (Claude apps' visual widget) from a JSON spec.
 
 Usage:
-    python make_form.py spec.json [--omit name1,name2] [--options field=A|B|C] [--other-label Otro]
+    python make_form.py spec.json [--lang es] [--omit name1,name2] [--options field=A|B|C]
 
 Prints an HTML fragment that follows the host's locked elicitation structure:
 the .elicit form, header, body of .elicit-group blocks, and Skip/Continue
@@ -29,6 +29,22 @@ CARD_STYLE = ("border-radius:12px; padding:14px 16px; display:flex; gap:12px; al
               "text-align:left; min-width:180px; box-shadow:0 1px 2px rgba(0,0,0,0.04)")
 MAX_GROUPS = 6
 
+# Form chrome per language. The spec can override any key at its top level
+# ("title", "other_label", "other_placeholder", "file_placeholder", "skip_label",
+# "submit_label", "sr_text"). Question text and options are the spec's own
+# content: for a non-English founder, render a translated copy of the spec.
+LOCALES = {
+    "en": {"title": "{subject} details", "other_label": "Other", "other_placeholder": "Tell me more",
+           "file_placeholder": "or paste the key details here", "skip_label": "Skip", "submit_label": "Continue",
+           "choose_file": "Choose file", "sr_text": "{subject} form: {n} questions to answer before continuing."},
+    "es": {"title": "Detalles: {subject}", "other_label": "Otro", "other_placeholder": "Cuéntame más",
+           "file_placeholder": "o pega aquí los datos clave", "skip_label": "Omitir", "submit_label": "Continuar",
+           "choose_file": "Elegir archivo", "sr_text": "Formulario {subject}: {n} preguntas antes de continuar."},
+    "pt": {"title": "Detalhes: {subject}", "other_label": "Outro", "other_placeholder": "Conte mais",
+           "file_placeholder": "ou cole aqui os dados principais", "skip_label": "Pular", "submit_label": "Continuar",
+           "choose_file": "Escolher arquivo", "sr_text": "Formulário {subject}: {n} perguntas antes de continuar."},
+}
+
 
 def e(s):
     return html.escape(str(s), quote=True)
@@ -41,7 +57,8 @@ def opt_list(group):
     return out
 
 
-def render_group(g, other_label):
+def render_group(g, L):
+    other_label = L["other_label"]
     name, q, t = g["name"], g["question"], g.get("type", "text")
     lines = ['<div class="elicit-group">', '<label class="elicit-question">%s</label>' % e(q)]
     if t in ("text", "textarea"):
@@ -59,10 +76,10 @@ def render_group(g, other_label):
                          e(g.get("step", 1)), e(g.get("value", g.get("min", 0))), e(g.get("high", g.get("max", 10)))))
     elif t == "file":
         lines += ['<div class="elicit-files" data-name="%s">' % e(name),
-                  '<label class="elicit-dropzone">', UPLOAD_ICON, '<span>Choose file</span>',
+                  '<label class="elicit-dropzone">', UPLOAD_ICON, '<span>%s</span>' % e(L["choose_file"]),
                   '<input type="file" multiple>', '</label>', '</div>',
                   '<textarea class="elicit-textarea" data-name="%s_text" placeholder="%s"></textarea>' % (
-                      e(name), e(g.get("placeholder", "or paste the key details here")))]
+                      e(name), e(g.get("placeholder", L["file_placeholder"])))]
     elif t in ("pills", "cards"):
         multi = "true" if g.get("multi") else "false"
         lines.append('<div class="elicit-pills" data-name="%s" data-multi="%s">' % (e(name), multi))
@@ -82,7 +99,7 @@ def render_group(g, other_label):
         lines.append('</div>')
         if g.get("other", True):
             lines.append('<input type="text" class="elicit-other" data-for="%s" placeholder="%s" hidden>' % (
-                e(name), e(g.get("other_placeholder", "Tell me more"))))
+                e(name), e(g.get("other_placeholder", L["other_placeholder"]))))
     else:
         raise ValueError("Unknown type %s for %s" % (t, name))
     lines.append('</div>')
@@ -144,7 +161,8 @@ def main():
     ap.add_argument("--room", help="room.json from read_room.py, for groups with options_from")
     ap.add_argument("--omit", default="")
     ap.add_argument("--options", action="append", default=[])
-    ap.add_argument("--other-label", default="Other")
+    ap.add_argument("--lang", default="en", help="form chrome language: %s" % ", ".join(sorted(LOCALES)))
+    ap.add_argument("--other-label", help="override the Other option label")
     args = ap.parse_args()
     spec = json.load(open(args.spec))
     omit = {x.strip() for x in args.omit.split(",") if x.strip()}
@@ -179,14 +197,21 @@ def main():
     choice = [g for g in groups if g.get("type") in ("pills", "cards")]
     if len(choice) >= 3 and not any(g.get("type") == "cards" for g in choice):
         sys.stderr.write("Note: 3+ choice groups and none are cards; consider making one a cards group.\n")
-    out = ['<h2 class="sr-only">%s form: %d questions to answer before continuing.</h2>' % (e(spec["subject"]), len(groups)),
+    L = dict(LOCALES.get(args.lang, LOCALES["en"]))
+    for k in L:
+        if spec.get(k):
+            L[k] = spec[k]
+    if args.other_label:
+        L["other_label"] = args.other_label
+    fill = {"subject": spec["subject"], "n": len(groups)}
+    out = ['<h2 class="sr-only">%s</h2>' % e(L["sr_text"].format(**fill)),
            '<form class="elicit">',
-           '<div class="elicit-header">', HEADER_ICON, '<span>%s details</span>' % e(spec["subject"]), '</div>',
+           '<div class="elicit-header">', HEADER_ICON, '<span>%s</span>' % e(L["title"].format(**fill)), '</div>',
            '<div class="elicit-body">']
-    out += [render_group(g, args.other_label) for g in groups]
+    out += [render_group(g, L) for g in groups]
     out += ['</div>', '<div class="elicit-footer">',
-            '<button type="button" class="elicit-skip">%s</button>' % e(spec.get("skip_label", "Skip")),
-            '<button type="button" class="elicit-submit">%s</button>' % e(spec.get("submit_label", "Continue")),
+            '<button type="button" class="elicit-skip">%s</button>' % e(L["skip_label"]),
+            '<button type="button" class="elicit-submit">%s</button>' % e(L["submit_label"]),
             '</div>', '</form>']
     print("\n".join(out))
 

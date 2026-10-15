@@ -20,7 +20,7 @@ The output stays at one page plus the tables.
 
 Follow `../init-room/references/asking.md`.
 
-- **Claude apps:** render the form with `python ../init-room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude apps:** render the form with `python ../init-room/scripts/make_form.py <spec> [--lang es] [--room room.json] [--omit known_fields] [--options field=A|B]`.
 - **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
 - **Infer first:** omit every field the context, the files or the sheet already answers.
 
