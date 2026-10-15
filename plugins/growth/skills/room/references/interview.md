@@ -1,8 +1,29 @@
 # Mode A interview
 
-Run three short rounds. Ask at most 6 questions per round, and number them so the founder can answer inline. Accept "skip" and "TBD" for any question.
+Run the interview as forms, not as typed questionnaires. Follow `asking.md`:
 
-If the founder attached files (deck, investor update, CRM export, KPI file), extract from them first. Then show what you found, with its source, and ask only for what is still missing.
+- **Claude apps:** use the inline form widget, one form per round, rendered from the ready-made specs in `../assets/forms/`.
+- **Claude Code:** use the structured question tool.
+- **Neither available:** use numbered plain text.
+
+| Round | Spec |
+|---|---|
+| 1. Company | `round1_company.json` |
+| 2a. ICP | `round2a_icp.json`, repeated for ICP B and C only if round 2b says so |
+| 2b. Customers | `round2b_customers.json` |
+| 3. Execution | `round3_execution.json` |
+
+Render each one with:
+
+```bash
+python ../scripts/make_form.py ../assets/forms/<spec>.json --omit <fields already known> --options "<field>=A|B|C"
+```
+
+- **Infer first.** If the founder attached files (deck, investor update, CRM export, KPI file) or the context already holds answers, extract them, tell the founder what you found and its source, and `--omit` those fields.
+- **Offer candidates.** When you know likely values, such as company names seen in context, pass them with `--options` so the founder clicks instead of typing.
+- **Blanks are TBD.** A blank field, "skip" or "TBD" are all accepted, and every one of them becomes TBD.
+
+The questions below are what each round must cover. The form specs implement them.
 
 ## Round 1. Company
 

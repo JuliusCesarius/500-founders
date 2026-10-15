@@ -11,6 +11,7 @@ The output stays at one page plus the tables.
 
 ## Rules
 
+- Ask the founder through forms and choices, not plain-text questionnaires: follow `../room/references/asking.md`. That means the inline form widget in Claude apps, the structured question tool in Claude Code, and plain text only as the last resort. Approvals ("write it", picking a KR or row) are choices too.
 - At most 15 events. If more seem needed, say which metrics to drop instead.
 - Never invent current tracking. If you cannot see it, mark it unknown.
 - Read-only by default.

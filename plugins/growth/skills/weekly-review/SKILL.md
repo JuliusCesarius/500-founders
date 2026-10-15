@@ -9,6 +9,7 @@ Prepares a one-page weekly growth review from the Growth Room.
 
 ## Rules
 
+- Ask the founder through forms and choices, not plain-text questionnaires: follow `../room/references/asking.md`. That means the inline form widget in Claude apps, the structured question tool in Claude Code, and plain text only as the last resort. Approvals ("write it", picking a KR or row) are choices too.
 - Nothing beyond what is in the sheet. List missing data; never estimate it.
 - Keep it under 350 words, excluding tables.
 - Read-only by default.

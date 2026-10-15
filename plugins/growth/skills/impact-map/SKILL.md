@@ -20,6 +20,7 @@ The deterministic work is done by the scripts in the `room` skill of this plugin
 
 ## Rules
 
+- Ask the founder through forms and choices, not plain-text questionnaires: follow `../room/references/asking.md`. That means the inline form widget in Claude apps, the structured question tool in Claude Code, and plain text only as the last resort. Approvals ("write it", picking a KR or row) are choices too.
 - Use only facts in the sheet. Label everything else `HYPOTHESIS`.
 - Never invent baselines, volumes, deal sizes or conversion rates. Write `TBD`.
 - Use names exactly as they appear in the sheet. Do not add new ones.

@@ -11,6 +11,7 @@ The output stays at one page plus the tables.
 
 ## Rules
 
+- Ask the founder through forms and choices, not plain-text questionnaires: follow `../room/references/asking.md`. That means the inline form widget in Claude apps, the structured question tool in Claude Code, and plain text only as the last resort. Approvals ("write it", picking a KR or row) are choices too.
 - Do not agree with the founder's scores by default. Every score above 7 needs evidence.
 - Use only facts from the sheet. Label assumptions `HYPOTHESIS`.
 - Read-only by default.

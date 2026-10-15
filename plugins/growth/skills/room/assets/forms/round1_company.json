@@ -1,0 +1,15 @@
+{
+  "subject": "Company",
+  "groups": [
+    {"name": "sources", "type": "file", "question": "Do you have a deck, investor update, CRM export or KPI file I can read first?", "placeholder": "or paste key facts here; I will only ask what is missing"},
+    {"name": "company_name", "type": "text", "question": "What's the company called?", "placeholder": "Acme Logistics"},
+    {"name": "one_liner", "type": "text", "question": "How do you describe it in one line?", "placeholder": "Route planning for mid-size delivery fleets"},
+    {"name": "value_and_problem", "type": "textarea", "question": "What problem do you solve, and what value do you promise?", "placeholder": "Dispatchers plan routes by hand every morning; we cut that from 2 hours to 10 minutes"},
+    {"name": "customer", "type": "pills", "question": "Who do you sell to?", "options": ["B2B", "B2C", "Both"], "other": false},
+    {"name": "stage", "type": "cards", "question": "Which stage are you in?", "other": false, "options": [
+      {"value": "Pre-revenue", "subtitle": "No paying customers yet", "icon": "ti-seeding"},
+      {"value": "First customers", "subtitle": "A few paying, mostly founder-sold", "icon": "ti-users"},
+      {"value": "Repeatable sales", "subtitle": "A channel that keeps working", "icon": "ti-repeat"},
+      {"value": "Scaling", "subtitle": "Growing team and spend", "icon": "ti-trending-up"}]}
+  ]
+}

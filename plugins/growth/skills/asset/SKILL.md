@@ -9,6 +9,7 @@ Drafts the one asset an experiment needs, aligned to the hypothesis, the buyer's
 
 ## Rules
 
+- Ask the founder through forms and choices, not plain-text questionnaires: follow `../room/references/asking.md`. That means the inline form widget in Claude apps, the structured question tool in Claude Code, and plain text only as the last resort. Approvals ("write it", picking a KR or row) are choices too.
 - Use only claims the company can back up. Never make up numbers, customer names, logos or testimonials.
 - Keep company and customer names exactly as they appear.
 - Read-only by default.

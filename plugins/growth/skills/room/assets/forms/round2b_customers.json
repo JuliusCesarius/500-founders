@@ -1,0 +1,10 @@
+{
+  "subject": "Customer",
+  "groups": [
+    {"name": "markets", "type": "text", "question": "Which markets do you sell in today?", "placeholder": "Mexico, Colombia"},
+    {"name": "customers", "type": "file", "question": "Which real customers or pilots do you have? Upload a CRM export, or list name, segment, deal size and what you learned.", "placeholder": "Pilot Customer 1, regional distributor, 1,200 USD/month, planning time dropped in week 2"},
+    {"name": "channels", "type": "pills", "multi": true, "question": "Which acquisition channels do you use or want to test?", "options": ["Founder-led outbound", "Inbound content", "Referrals", "Partners", "Paid ads", "Events"], "other": true},
+    {"name": "funnel", "type": "textarea", "question": "What are your funnel stages, with a definition and volume for each if you know them?", "placeholder": "Contacted (first touch sent): 400 / Replied (any human reply): 48 / Demo held: 20 / Pilot started: 4"},
+    {"name": "another_icp", "type": "pills", "question": "Do you have another ICP to map?", "options": ["No", "Yes, ICP B", "Yes, ICP B and C"], "other": false}
+  ]
+}

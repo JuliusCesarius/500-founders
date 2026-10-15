@@ -11,6 +11,7 @@ The output stays at one page plus the tables.
 
 ## Rules
 
+- Ask the founder through forms and choices, not plain-text questionnaires: follow `../room/references/asking.md`. That means the inline form widget in Claude apps, the structured question tool in Claude Code, and plain text only as the last resort. Approvals ("write it", picking a KR or row) are choices too.
 - Use only figures from the data. Missing stages are TBD; never estimate them.
 - One bottleneck per week. If two candidates look equal, pick the one closer to the KR in the funnel and say why.
 - Read-only by default. Never overwrite past weeks.

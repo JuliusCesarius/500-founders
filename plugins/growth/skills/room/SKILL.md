@@ -7,7 +7,7 @@ description: Create or validate a startup's Growth Room, the single Google Sheet
 
 The Growth Room is one Google Sheet that is the single source of truth for strategy, OKRs, bottlenecks, KPIs, experiments and cash. Every other skill in this plugin reads it, so tab names, column headers and section titles must match `references/schema.md` exactly.
 
-Ask which mode the founder wants, unless their message already makes it clear:
+Ask which mode the founder wants, as a choice (`references/asking.md`), unless their message already makes it clear:
 
 - **Mode A. CREATE**: build a new Growth Room from what the founder tells you.
 - **Mode B. VALIDATE**: connect to an existing Growth Room, check it against the schema and rules, and say what to fix.
@@ -31,13 +31,17 @@ Mode B needs access to the sheet. Mode A needs it only if you write straight to 
 
 ### Step 1. Interview
 
-Follow `references/interview.md`: 3 rounds, at most 6 questions each, and accept "skip" and "TBD".
+Follow `references/interview.md`: 3 rounds, at most 6 questions each, and accept "skip" and "TBD". Ask through forms and choices, not plain-text questionnaires (`references/asking.md`):
+
+- **Claude apps:** the inline form widget.
+- **Claude Code:** the structured question tool.
+- **Neither available:** numbered plain text.
 
 If the founder attaches a deck, investor update, CRM export or KPI file, extract what you can from it first and ask only for what is missing. Track the source file of every figure.
 
 ### Step 2. One-page summary
 
-Show the founder one page with what will go in each tab, including each figure and its source and every field that will stay TBD. Wait for an explicit OK before building.
+Show the founder one page with what will go in each tab, including each figure and its source and every field that will stay TBD. Then ask for approval with a choice (`assets/forms/approve.json`, or the question tool's Approve / Edit something / Cancel options). Build only after Approve.
 
 ### Step 3. Build
 
@@ -116,6 +120,9 @@ Stay on as the founder's Growth Room analyst:
 - `references/schema.md`: the exact structure of the 10 tabs (the contract with the other skills).
 - `references/interview.md`: the Mode A interview rounds.
 - `references/validation.md`: the Mode B checks and how to judge each hint.
+- `references/asking.md`: how every growth skill asks the founder for input. Inline forms, the question tool or plain text, in that order.
+- `scripts/make_form.py`: renders an inline form from a JSON spec.
+- `assets/forms/`: the interview round specs and the approval form.
 - `scripts/build_growth_room.py`: builds the .xlsx from JSON.
 - `scripts/validate_growth_room.py`: deterministic checks on an .xlsx.
 - `scripts/read_room.py`: reads a Growth Room .xlsx into JSON, with sheet rows for citations. Every growth skill starts with this.

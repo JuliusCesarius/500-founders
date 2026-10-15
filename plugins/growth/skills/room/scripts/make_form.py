@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Render an inline elicitation form (Claude apps' visual widget) from a JSON spec.
+
+Usage:
+    python make_form.py spec.json [--omit name1,name2] [--options field=A|B|C] [--other-label Otro]
+
+Prints an HTML fragment that follows the host's locked elicitation structure:
+the .elicit form, header, body of .elicit-group blocks, and Skip/Continue
+footer. The host wires the toggles, the "Other" reveal, file upload and
+submit, so the output has no script and no style block. Pass it unchanged to
+the widget tool. Answers come back as the user's next message.
+
+--omit   drop fields you already inferred (ask only what is unknown)
+--options  replace a field's options with inferred candidates, for example
+           --options "company_name=DashOne|Loopr|Brigate" (turns a text field into pills)
+See references/asking.md for the spec format and when to use this.
+"""
+
+import argparse
+import html
+import json
+import sys
+
+HEADER_ICON = ('<svg viewBox="0 0 20 20" fill="currentColor"><path d="M11.586 2a1.5 1.5 0 0 1 1.06.44l2.914 2.914a1.5 1.5 0 0 1 .44 1.06V16.5a1.5 1.5 0 0 1-1.5 1.5h-9a1.5 1.5 0 0 1-1.492-1.347L4 16.5v-13A1.5 1.5 0 0 1 5.5 2zM5.5 3a.5.5 0 0 0-.5.5v13a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V7h-2.5A1.5 1.5 0 0 1 11 5.5V3zm7.04 10.304a.5.5 0 0 1 .92.392c-.295.69-.871 1.304-1.66 1.304-.487 0-.892-.234-1.2-.574-.309.34-.713.574-1.2.574-.486 0-.892-.233-1.2-.574-.31.34-.714.574-1.2.574a.5.5 0 0 1 0-1c.212 0 .52-.18.74-.696l.034-.067a.5.5 0 0 1 .886.067c.221.516.528.696.74.696.213 0 .52-.18.74-.696l.035-.067a.5.5 0 0 1 .885.067c.22.516.527.696.74.696s.519-.18.74-.696m0-4a.5.5 0 0 1 .92.392c-.295.69-.871 1.304-1.66 1.304-.487 0-.892-.234-1.2-.574-.309.34-.713.574-1.2.574-.486 0-.892-.233-1.2-.574-.31.34-.714.574-1.2.574a.5.5 0 0 1 0-1c.212 0 .52-.18.74-.696l.034-.067a.5.5 0 0 1 .886.067c.221.516.528.696.74.696.213 0 .52-.18.74-.696l.035-.067a.5.5 0 0 1 .885.067c.22.516.527.696.74.696s.519-.18.74-.696M12 5.5a.5.5 0 0 0 .5.5h2.293L12 3.207z"/></svg>')
+UPLOAD_ICON = ('<svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.5 13a.5.5 0 0 1 .5.5v2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.5v-2a.5.5 0 0 1 1 0v2a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 1 .5-.5M10 3a.5.5 0 0 1 .374.168l4 4.5.059.082a.5.5 0 0 1-.732.65l-.075-.068L10.5 4.814V13.5a.5.5 0 0 1-1 0V4.814L6.374 8.332a.5.5 0 0 1-.748-.664l4-4.5.08-.071A.5.5 0 0 1 10 3"/></svg>')
+CARD_STYLE = ("border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; "
+              "text-align:left; min-width:180px; box-shadow:0 1px 2px rgba(0,0,0,0.04)")
+MAX_GROUPS = 6
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def opt_list(group):
+    out = []
+    for o in group.get("options", []):
+        out.append(o if isinstance(o, dict) else {"value": o})
+    return out
+
+
+def render_group(g, other_label):
+    name, q, t = g["name"], g["question"], g.get("type", "text")
+    lines = ['<div class="elicit-group">', '<label class="elicit-question">%s</label>' % e(q)]
+    if t in ("text", "textarea"):
+        ph = g.get("placeholder", "")
+        rows = ' rows="2"' if t == "text" else ""
+        lines.append('<textarea class="elicit-textarea" data-name="%s" placeholder="%s"%s></textarea>' % (e(name), e(ph), rows))
+    elif t == "date":
+        lines.append('<input type="date" class="elicit-date" data-name="%s">' % e(name))
+    elif t == "range":
+        lines.append('<div style="display:flex; align-items:center; gap:12px">'
+                     '<span style="font-size:13px; color:var(--text-secondary)">%s</span>'
+                     '<input type="range" data-name="%s" min="%s" max="%s" step="%s" value="%s" style="flex:1">'
+                     '<span style="font-size:13px; color:var(--text-secondary)">%s</span></div>' % (
+                         e(g.get("low", g.get("min", 0))), e(name), e(g.get("min", 0)), e(g.get("max", 10)),
+                         e(g.get("step", 1)), e(g.get("value", g.get("min", 0))), e(g.get("high", g.get("max", 10)))))
+    elif t == "file":
+        lines += ['<div class="elicit-files" data-name="%s">' % e(name),
+                  '<label class="elicit-dropzone">', UPLOAD_ICON, '<span>Choose file</span>',
+                  '<input type="file" multiple>', '</label>', '</div>',
+                  '<textarea class="elicit-textarea" data-name="%s_text" placeholder="%s"></textarea>' % (
+                      e(name), e(g.get("placeholder", "or paste the key details here")))]
+    elif t in ("pills", "cards"):
+        multi = "true" if g.get("multi") else "false"
+        lines.append('<div class="elicit-pills" data-name="%s" data-multi="%s">' % (e(name), multi))
+        for o in opt_list(g):
+            v = o["value"]
+            if t == "cards":
+                icon = o.get("icon", "ti-circle")
+                lines.append(
+                    '<button type="button" class="elicit-pill" data-value="%s" style="%s">'
+                    '<i class="ti %s" style="font-size:20px" aria-hidden="true"></i>'
+                    '<span><span style="font-size:13px; font-weight:500">%s</span><br>'
+                    '<span style="font-size:11px; color:var(--text-muted)">%s</span></span></button>' % (
+                        e(v), CARD_STYLE, e(icon), e(o.get("label", v)), e(o.get("subtitle", ""))))
+            else:
+                lines.append('<button type="button" class="elicit-pill" data-value="%s">%s</button>' % (e(v), e(o.get("label", v))))
+        if g.get("other", True):
+            lines.append('<button type="button" class="elicit-pill" data-value="Other" data-other>%s</button>' % e(other_label))
+        lines.append('</div>')
+        if g.get("other", True):
+            lines.append('<input type="text" class="elicit-other" data-for="%s" placeholder="%s" hidden>' % (
+                e(name), e(g.get("other_placeholder", "Tell me more"))))
+    else:
+        raise ValueError("Unknown type %s for %s" % (t, name))
+    lines.append('</div>')
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("spec")
+    ap.add_argument("--omit", default="")
+    ap.add_argument("--options", action="append", default=[])
+    ap.add_argument("--other-label", default="Other")
+    args = ap.parse_args()
+    spec = json.load(open(args.spec))
+    omit = {x.strip() for x in args.omit.split(",") if x.strip()}
+    overrides = {}
+    for o in args.options:
+        k, v = o.split("=", 1)
+        overrides[k.strip()] = [x.strip() for x in v.split("|") if x.strip()]
+    groups = []
+    for g in spec["groups"]:
+        if g["name"] in omit:
+            continue
+        if g["name"] in overrides:
+            g = dict(g, type="pills" if g.get("type") not in ("pills", "cards") else g["type"], options=overrides[g["name"]], other=True)
+        groups.append(g)
+    if not groups:
+        sys.exit("Nothing left to ask: every field was omitted. Skip the form and proceed with what you inferred.")
+    if len(groups) > MAX_GROUPS:
+        sys.exit("%d questions; split the form (max %d per form)." % (len(groups), MAX_GROUPS))
+    choice = [g for g in groups if g.get("type") in ("pills", "cards")]
+    if len(choice) >= 3 and not any(g.get("type") == "cards" for g in choice):
+        sys.stderr.write("Note: 3+ choice groups and none are cards; consider making one a cards group.\n")
+    out = ['<h2 class="sr-only">%s form: %d questions to answer before continuing.</h2>' % (e(spec["subject"]), len(groups)),
+           '<form class="elicit">',
+           '<div class="elicit-header">', HEADER_ICON, '<span>%s details</span>' % e(spec["subject"]), '</div>',
+           '<div class="elicit-body">']
+    out += [render_group(g, args.other_label) for g in groups]
+    out += ['</div>', '<div class="elicit-footer">',
+            '<button type="button" class="elicit-skip">%s</button>' % e(spec.get("skip_label", "Skip")),
+            '<button type="button" class="elicit-submit">%s</button>' % e(spec.get("submit_label", "Continue")),
+            '</div>', '</form>']
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()

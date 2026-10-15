@@ -1,0 +1,11 @@
+{
+  "subject": "Execution",
+  "groups": [
+    {"name": "program_start", "type": "date", "question": "When does the 12-week program start?"},
+    {"name": "okrs", "type": "textarea", "question": "What are your 3 to 6 OKRs? One KR per line: objective, KR, metric and unit, baseline, target, owner.", "placeholder": "O1 Prove paid demand | KR1 Paying customers | # | 1 | 6 | CEO"},
+    {"name": "bottleneck", "type": "textarea", "question": "What is the biggest bottleneck right now, why does it matter, and who owns the fix?", "placeholder": "Too few demos from outbound; demos are the only path to pilots; CEO"},
+    {"name": "metrics", "type": "file", "question": "Which metrics do you already track, and what are their latest values?", "placeholder": "Paying customers: 1 (Sep 30); Demos/week: 3"},
+    {"name": "experiments", "type": "textarea", "question": "Any experiments running or planned?", "placeholder": "Pain-first subject lines for ICP A, starting Oct 20"},
+    {"name": "cash", "type": "file", "question": "Can you share monthly cash data (opening balance, cash in, cash out, currency)? Leave blank to add it later.", "placeholder": "USD; opening Jul 250,000; Jul in 3,000 out -32,000"}
+  ]
+}

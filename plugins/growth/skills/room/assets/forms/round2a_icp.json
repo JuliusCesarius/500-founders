@@ -1,0 +1,11 @@
+{
+  "subject": "ICP",
+  "groups": [
+    {"name": "icp_who", "type": "textarea", "question": "Who is your best-fit customer right now?", "placeholder": "Regional distributors with 20 to 100 vans"},
+    {"name": "icp_not_for", "type": "text", "question": "Who are you NOT for?", "placeholder": "Single-van couriers; enterprises with in-house routing"},
+    {"name": "icp_pains", "type": "textarea", "question": "What are their top 3 pains, and how do you solve each? One per line.", "placeholder": "Morning planning takes 2+ hours -> routes ready in 10 minutes"},
+    {"name": "buying_trigger", "type": "text", "question": "What makes them start looking for a solution?", "placeholder": "New depot or fleet expansion"},
+    {"name": "where_they_hang_out", "type": "text", "question": "Where do they hang out?", "placeholder": "Regional logistics associations, LinkedIn ops groups"},
+    {"name": "buyer_and_champions", "type": "text", "question": "Who signs or pays, and who pushes it internally?", "placeholder": "Head of Operations signs; dispatchers champion it"}
+  ]
+}

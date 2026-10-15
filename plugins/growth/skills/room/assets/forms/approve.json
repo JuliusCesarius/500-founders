@@ -1,0 +1,11 @@
+{
+  "subject": "Approval",
+  "submit_label": "Send",
+  "groups": [
+    {"name": "decision", "type": "cards", "question": "How should I proceed?", "other": false, "options": [
+      {"value": "Approve", "subtitle": "Go ahead exactly as shown", "icon": "ti-check"},
+      {"value": "Edit something", "subtitle": "Tell me what to change", "icon": "ti-edit"},
+      {"value": "Cancel", "subtitle": "Stop here, change nothing", "icon": "ti-x"}]},
+    {"name": "changes", "type": "textarea", "question": "What should change?", "placeholder": "Leave blank if you approved"}
+  ]
+}
