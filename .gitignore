@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+*_Growth Room.xlsx
+*_Growth Room.formulas.json

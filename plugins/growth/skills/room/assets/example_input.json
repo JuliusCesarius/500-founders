@@ -1,0 +1,95 @@
+{
+  "_comment": "Example input for build_growth_room.py. ExampleCo and every value below are fictional and only show the shape. Omit any key you do not have: required fields become TBD.",
+  "company": {
+    "name": "ExampleCo",
+    "one_liner": "Route planning for mid-size delivery fleets.",
+    "value_proposition": "Cut fuel and overtime by planning routes in minutes instead of hours.",
+    "primary_problem": "Dispatchers plan routes by hand every morning.",
+    "customer": "B2B"
+  },
+  "icps": [
+    {
+      "icp": "Regional distributors with 20 to 100 vans",
+      "not_for": "Single-van couriers; enterprises with in-house routing",
+      "pain_1": "Morning route planning takes 2+ hours",
+      "value_prop_1": "Routes ready in 10 minutes, every morning",
+      "pain_2": "Overtime from late deliveries",
+      "buying_trigger": "New depot or fleet expansion",
+      "hangout": "Regional logistics associations, LinkedIn ops groups",
+      "decision_maker": "Head of Operations (buyer); dispatchers (champions)"
+    }
+  ],
+  "icp_validation": [
+    {
+      "customer": "Pilot Customer 1",
+      "segment": "Regional distributor, 40 vans",
+      "matches": "YES - ICP A",
+      "why": "Fleet size and manual planning match",
+      "deal_size": "1,200 USD / month",
+      "evidence": "Planning time dropped in week 2 of the pilot"
+    }
+  ],
+  "channels": [
+    {"channel": "Founder-led outbound", "new_customers_month": 2, "cac": "TBD", "scalability": "Low", "confidence": "Medium", "status": "Active", "primary": "Yes"},
+    {"channel": "Logistics association events", "status": "Idea", "primary": "No"}
+  ],
+  "funnel": {
+    "cohort": "Outbound prospects contacted in Q3",
+    "window": "Jul 1 to Sep 30",
+    "stages": [
+      {"stage": "Contacted: first outbound touch sent", "volume": 400},
+      {"stage": "Replied: any human reply", "volume": 48, "target_pct": "15%"},
+      {"stage": "Demo held", "volume": 20, "target_pct": "50%"},
+      {"stage": "Pilot started", "volume": 4, "target_pct": "25%"}
+    ]
+  },
+  "okrs": [
+    {"focus_area": "Sales & Monetization", "objective": "O1. Prove paid demand in ICP A", "key_result": "KR1. Paying customers", "metric_unit": "Customers (#)", "baseline": 1, "target": 6, "owner": "CEO"},
+    {"focus_area": "Growth & Demand Gen", "objective": "O1. Prove paid demand in ICP A", "key_result": "KR2. Demos held per week", "metric_unit": "Demos / week", "target": 5, "owner": "CEO"}
+  ],
+  "bottlenecks": [
+    {"week": 1, "bottleneck": "Too few demos from outbound", "why": "Demos are the only path to pilots", "action": "CEO: rewrite outbound sequence for ICP A", "solved": "Not assessed"}
+  ],
+  "kpis": {
+    "top": [
+      {"name": "Paying customers", "unit": "#", "definition": "Accounts with an active paid plan at period end.", "north_star": true, "historical": "1 as of Sep 30 (source: investor_update_sep.pdf)"}
+    ],
+    "why": [
+      {"name": "Demo-to-pilot conversion", "unit": "%", "definition": "Pilots started / demos held in the period."}
+    ],
+    "action": [
+      {"name": "Outbound touches", "unit": "#", "definition": "Emails, calls and DMs sent to new ICP A prospects."},
+      {"name": "Demos held", "unit": "#", "definition": "First meetings held with qualified prospects."}
+    ]
+  },
+  "experiments": [
+    {
+      "launch_date": "2026-10-20",
+      "name": "Pain-first outbound subject lines",
+      "metric_impact": "Demos held",
+      "recommended_by": "Mentor",
+      "decision": "Approved",
+      "hypothesis": "Because we observed a 12% reply rate on generic subject lines, we believe pain-first subject lines for ICP A will move reply rate from 12% to 18% within 21 days.",
+      "target_metric": "Reply rate",
+      "predicted_results": "18% reply rate",
+      "impact": 8, "confidence": 6, "ease": 9,
+      "status": "Planning",
+      "owner": "CEO",
+      "product_work": "No"
+    }
+  ],
+  "finance": {
+    "currency": "USD",
+    "year": 2026,
+    "opening_balance": 250000,
+    "months": {
+      "Jul": {"cash_in": 3000, "cash_out": -32000},
+      "Aug": {"cash_in": 3600, "cash_out": -30500},
+      "Sep": {"cash_in": 4800, "cash_out": -33000}
+    }
+  },
+  "settings": {
+    "start_date": "2026-10-19",
+    "interval": "week"
+  }
+}
