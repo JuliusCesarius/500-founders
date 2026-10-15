@@ -120,5 +120,6 @@ Stay on as the founder's Growth Room analyst:
 - `scripts/validate_growth_room.py`: deterministic checks on an .xlsx.
 - `scripts/read_room.py`: reads a Growth Room .xlsx into JSON, with sheet rows for citations. Every growth skill starts with this.
 - `scripts/room_write.py`: adds rows or fills empty cells from a plan JSON. It runs as a dry run by default, never overwrites, and prints paste-ready rows plus updates for a Sheets connector.
+- `scripts/related_experiments.py`: finds past and Live experiments that match a metric, Impact ID, KR or behavior text, including disproved tests and Live conflicts.
 - `scripts/room_schema.py`: the shared schema constants (change only together with `schema.md`).
 - `assets/example_input.json`: the input shape for the builder (fictional company).

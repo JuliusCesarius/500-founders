@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Skills for founders in the growth phase, split by area so you install only what you need.",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {
       "name": "growth",
       "source": "./plugins/growth",
       "description": "Growth Room: one Google Sheet as the single source of truth for strategy, OKRs, bottlenecks, KPIs, experiments and cash, plus the skills that read and maintain it.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "license": "MIT"
     }
   ]
