@@ -314,6 +314,23 @@ def experiment_formulas(r):
 
 
 EXPERIMENT_FIRST_ROW = 3
+
+# Experiment read-out dates live in "Notes / Learnings / Decision" as "Read-out: YYYY-MM-DD"
+# (written by growth:hypothesis), since the P0 sheet has no read-out column.
+READOUT_PATTERN = r"Read-out:\s*(\d{4}-\d{2}-\d{2})"
+PROGRAM_DAYS = 84
+
+
+def readout_date(notes):
+    import datetime as _dt
+    import re as _re
+    m = _re.search(READOUT_PATTERN, str(notes or ""))
+    if not m:
+        return None
+    try:
+        return _dt.datetime.strptime(m.group(1), "%Y-%m-%d").date()
+    except ValueError:
+        return None
 EXPERIMENT_KEY_HEADERS = ("Experiment Name", "Hypothesis")  # a row is used if either is filled
 
 # --- Tab 10. Impact Map (written by growth:impact-map) --------------------
@@ -331,7 +348,7 @@ IMPACT_MAP_COLUMNS = [
 ]
 IMPACT_MAP_MIN_ROWS = 30
 ACTOR_TYPES = ["Buyer", "Champion", "End user", "Blocker", "Our team"]
-IMPACT_STATUS_OPTIONS = ["Draft", "Active"]
+IMPACT_STATUS_OPTIONS = ["Draft", "Active", "Retired"]
 IMPACT_ID_PREFIX = "IM-"
 NOT_TRACKED = "NOT TRACKED"
 HYPOTHESIS = "HYPOTHESIS"

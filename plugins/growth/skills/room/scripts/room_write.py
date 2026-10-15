@@ -13,6 +13,10 @@ plan.json:
       ],
       "fill": [
         {"tab": "Experiments Engine", "row": 3, "values": {"KR #": "KR2", "Impact ID": "IM-01"}}
+      ],
+      "update": [
+        {"tab": "Experiments Engine", "row": 3, "values": {"Impact": 6, "Confidence": 3, "Ease": 8},
+         "reason": "P6 rescoring"}
       ]
     }
 
@@ -22,6 +26,10 @@ Rules enforced here, not left to the agent:
   conflict and left untouched.
 - formula columns (ICE Score, Priority Tier, ...) are never written with values;
   appended rows get the formula if the slot has none.
+- update overwrites named cells only, shows old -> new for each, and is only
+  for cells a skill's brief explicitly says to change (ICE inputs, Status,
+  Decision, Next Step, Last Check-in, Solved?, Impact Map Status/Current value).
+  Every update block needs a "reason". It never touches formula columns.
 - values must match the tab's dropdown options; unknown headers are errors.
 
 Dry run also prints "sheets_updates": A1 ranges and values ready for a Google
@@ -161,6 +169,26 @@ class Writer(object):
                 continue
             self.set(ws, r, hdr[h], coerce(h, v))
 
+    def update(self, tab, r, values, reason):
+        if not reason:
+            self.errors.append("%s row %d: update blocks need a reason." % (tab, r))
+            return
+        if tab not in self.wb.sheetnames:
+            self.errors.append("Tab %s is missing." % tab)
+            return
+        ws = self.wb[tab]
+        header_row = S.WRITABLE_TABS.get(tab, (1, 2, ()))[0]
+        hdr = self.headers(ws, header_row)
+        for h, v in values.items():
+            if h not in hdr:
+                self.errors.append('%s: unknown column "%s".' % (tab, h))
+                continue
+            self.check_value(tab, h, v)
+            cell = ws.cell(row=r, column=hdr[h])
+            if s(cell.value) == s(v):
+                continue
+            self.set(ws, r, hdr[h], coerce(h, v))
+
     def apply(self):
         for tab, coord, _, new in self.cells:
             cell = self.wb[tab][coord]
@@ -209,6 +237,8 @@ def main():
         w.append(block["tab"], block.get("rows", []))
     for block in plan.get("fill", []):
         w.fill(block["tab"], int(block["row"]), block.get("values", {}))
+    for block in plan.get("update", []):
+        w.update(block["tab"], int(block["row"]), block.get("values", {}), block.get("reason"))
 
     print("## Planned cells (%d)" % len(w.cells))
     for tab, coord, old, new in w.cells:

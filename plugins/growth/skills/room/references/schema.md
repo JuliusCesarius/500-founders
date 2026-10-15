@@ -189,4 +189,4 @@ Written by `growth:impact-map`. One row per impact: an actor whose behavior must
 - Evidence: the tab and row that support the actor ("Core Strategy row 20"), or `HYPOTHESIS`.
 - Metric: a KPIs metric, a KPI Directory metric or a Funnel Map stage, or `NOT TRACKED`.
 - Current value: a value from the sheet with its source, or `TBD`.
-- Status dropdown: Draft, Active. A map is Draft while the KR baseline is TBD.
+- Status dropdown: Draft, Active, Retired. A map is Draft while the KR baseline is TBD; growth:readout sets Retired when a behavior is disproved.

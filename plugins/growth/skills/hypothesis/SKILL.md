@@ -91,7 +91,7 @@ Follow `references/method.md` for each of these:
 | Status | "Planning" |
 | Product Status | "Not Started" |
 | Target Metric | With its numerator, denominator and window |
-| Notes / Learnings / Decision | The comparison, sample, success and stop rules, and guardrail |
+| Notes / Learnings / Decision | The comparison, sample, success and stop rules, and guardrail. End with `Read-out: YYYY-MM-DD`: other skills (scoring, weekly review) read the date from this exact format |
 | Impact, Confidence, Ease | Empty, for prioritization |
 | ICE Score, Priority Tier | Empty (formula columns) |
 
