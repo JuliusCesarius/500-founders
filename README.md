@@ -36,7 +36,9 @@ The Growth Room and the weekly experiment loop around it.
 
 | Skill | Use it to |
 |---|---|
-| `growth:init-room` | Build the Growth Room from a founder interview, or validate an existing one. Start here. |
+| `growth:help-me` | Guided tutor: asks what you need, teaches one concept at a time with your own data, and walks you through the process. Start here if you're new. |
+| `growth:assess-room` | Rate each area of the Growth Room (Missing to Compounding) and recommend the next skill. |
+| `growth:init-room` | Build the Growth Room from a founder interview, or validate an existing one. |
 | `growth:map-impact` | Map a KR to the people whose behavior must change, and the tests that would change it. |
 | `growth:productize-delivery` | Split delivery into product, repeatable service, customer-side and custom work, then decide what to automate or charge for. |
 | `growth:find-bottleneck` | Find this week's biggest funnel drop and try to disprove it before acting on it. |
@@ -79,6 +81,10 @@ pip install openpyxl
 ## Getting started
 
 Connect Google Drive (and Google Sheets, if available) in Claude, then ask:
+
+> Help me get started
+
+or go straight to:
 
 > Set up our Growth Room
 

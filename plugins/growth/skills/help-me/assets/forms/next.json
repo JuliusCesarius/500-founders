@@ -1,0 +1,7 @@
+{
+  "subject": "Next step",
+  "submit_label": "Go",
+  "groups": [
+    {"name": "action", "type": "cards", "question": "What would you like to do?", "other": false, "options": []}
+  ]
+}

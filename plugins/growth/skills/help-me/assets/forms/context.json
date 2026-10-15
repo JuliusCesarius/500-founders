@@ -1,0 +1,14 @@
+{
+  "subject": "Business",
+  "groups": [
+    {"name": "product", "type": "text", "question": "What do you sell, in one line?", "placeholder": "Route planning software for delivery fleets"},
+    {"name": "customer", "type": "text", "question": "Who buys it?", "placeholder": "Operations heads at regional distributors"},
+    {"name": "problem", "type": "textarea", "question": "What problem does it solve for them?", "placeholder": "Dispatchers spend 2 hours every morning planning routes by hand"},
+    {"name": "market", "type": "text", "question": "Which market and region?", "placeholder": "B2B logistics, Mexico and Colombia"},
+    {"name": "stage", "type": "cards", "question": "Where are you today?", "other": false, "options": [
+      {"value": "Pre-revenue", "subtitle": "No paying customers yet", "icon": "ti-seeding"},
+      {"value": "First customers", "subtitle": "A few paying, founder-sold", "icon": "ti-users"},
+      {"value": "Repeatable sales", "subtitle": "A channel that keeps working", "icon": "ti-repeat"},
+      {"value": "Scaling", "subtitle": "Growing team and spend", "icon": "ti-trending-up"}]}
+  ]
+}

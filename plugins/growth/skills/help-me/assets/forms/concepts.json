@@ -1,0 +1,14 @@
+{
+  "subject": "Concept",
+  "groups": [
+    {"name": "concept", "type": "cards", "question": "Which concept should we start with?", "other": true, "options": [
+      {"value": "ICP", "subtitle": "Who you win easiest", "icon": "ti-target"},
+      {"value": "OKRs and KRs", "subtitle": "Outcomes, not tasks", "icon": "ti-flag"},
+      {"value": "Metrics", "subtitle": "Top, why and action", "icon": "ti-chart-line"},
+      {"value": "Bottleneck", "subtitle": "The one thing blocking you", "icon": "ti-filter"},
+      {"value": "Impact map", "subtitle": "Whose behavior must change", "icon": "ti-users-group"},
+      {"value": "Hypothesis", "subtitle": "Making an idea testable", "icon": "ti-flask"},
+      {"value": "ICE scoring", "subtitle": "Picking what runs next", "icon": "ti-scale"},
+      {"value": "Reading results", "subtitle": "Is the change real?", "icon": "ti-microscope"}]}
+  ]
+}

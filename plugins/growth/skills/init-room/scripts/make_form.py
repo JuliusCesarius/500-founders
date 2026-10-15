@@ -69,13 +69,12 @@ def render_group(g, other_label):
         for o in opt_list(g):
             v = o["value"]
             if t == "cards":
-                icon = o.get("icon", "ti-circle")
+                icon = '<i class="ti %s" style="font-size:20px" aria-hidden="true"></i>' % e(o["icon"]) if o.get("icon") else ""
+                sub = '<br><span style="font-size:11px; color:var(--text-muted)">%s</span>' % e(o["subtitle"]) if o.get("subtitle") else ""
                 lines.append(
-                    '<button type="button" class="elicit-pill" data-value="%s" style="%s">'
-                    '<i class="ti %s" style="font-size:20px" aria-hidden="true"></i>'
-                    '<span><span style="font-size:13px; font-weight:500">%s</span><br>'
-                    '<span style="font-size:11px; color:var(--text-muted)">%s</span></span></button>' % (
-                        e(v), CARD_STYLE, e(icon), e(o.get("label", v)), e(o.get("subtitle", ""))))
+                    '<button type="button" class="elicit-pill" data-value="%s" style="%s">%s'
+                    '<span><span style="font-size:13px; font-weight:500">%s</span>%s</span></button>' % (
+                        e(v), CARD_STYLE, icon, e(o.get("label", v)), sub))
             else:
                 lines.append('<button type="button" class="elicit-pill" data-value="%s">%s</button>' % (e(v), e(o.get("label", v))))
         if g.get("other", True):
@@ -168,7 +167,8 @@ def main():
             else:
                 g = dict(g, options=list(g.get("options", [])) + opts)
         if g["name"] in overrides:
-            g = dict(g, type="pills" if g.get("type") not in ("pills", "cards") else g["type"], options=overrides[g["name"]], other=True)
+            g = dict(g, type="pills" if g.get("type") not in ("pills", "cards") else g["type"], options=overrides[g["name"]],
+                     other=g.get("other", True))
         if g.get("type") in ("pills", "cards") and not g.get("options"):
             sys.exit('Group "%s" has no options: fill them with --options "%s=A|B|C" (they come from your analysis).' % (g["name"], g["name"]))
         groups.append(g)

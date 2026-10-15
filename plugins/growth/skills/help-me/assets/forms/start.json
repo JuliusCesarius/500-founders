@@ -1,0 +1,13 @@
+{
+  "subject": "Help",
+  "groups": [
+    {"name": "goal", "type": "cards", "question": "What do you need right now?", "other": true, "options": [
+      {"value": "What should I do now", "subtitle": "Check my room and pick the next step", "icon": "ti-route"},
+      {"value": "Walk me through everything", "subtitle": "Step by step, doing it together", "icon": "ti-map-2"},
+      {"value": "Learn how it works", "subtitle": "The method in a few minutes", "icon": "ti-school"},
+      {"value": "Explain a concept", "subtitle": "ICP, KR, ICE, bottleneck...", "icon": "ti-bulb"},
+      {"value": "A specific problem", "subtitle": "Something is stuck", "icon": "ti-alert-circle"}]},
+    {"name": "has_room", "type": "pills", "question": "Do you already have a Growth Room?", "options": ["Yes, connected or attached", "Yes, but not shared yet", "No", "Not sure what that is"], "other": false},
+    {"name": "experience", "type": "pills", "question": "How familiar are you with OKRs and growth experiments?", "options": ["New to this", "Used them a bit", "Very familiar"], "other": false}
+  ]
+}
