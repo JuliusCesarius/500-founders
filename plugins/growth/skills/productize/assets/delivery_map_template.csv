@@ -1,0 +1,5 @@
+Customer,Step,Who (role),Our hours,Calendar days,Customer-side work needed,Waiting time (days),Source,Label,Charged separately?,Start day,End day
+Pilot Customer 1,Kickoff call,Founder,1.5,1,Ops lead attends,0,kickoff_notes.pdf,REPEATABLE SERVICE,No,0,1
+Pilot Customer 1,Get access to fleet data,Engineer,2,9,IT grants API access,7,ESTIMATE,CUSTOMER-SIDE,No,1,10
+Pilot Customer 1,Custom depot rules,Engineer,14,6,,0,linear_export.csv,CUSTOM,TBD,10,16
+Pilot Customer 1,First route plan delivered,Software,0,1,,0,linear_export.csv,PRODUCT,No,16,17

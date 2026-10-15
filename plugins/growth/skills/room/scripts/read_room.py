@@ -175,14 +175,17 @@ class Reader(object):
                 if S.HISTORICAL_PREFIX.strip() in definition:
                     hist = definition.split(S.HISTORICAL_PREFIX.strip(), 1)[1].strip(" :")
                 last = None
+                series = {}
                 for col in range(S.KPI_FIRST_PERIOD_COL, S.KPI_FIRST_PERIOD_COL + S.KPI_PERIODS):
                     v = ws.cell(row=rr, column=col).value
                     if is_num(v):
+                        series[str(labels[col]["period"])] = v
                         last = dict(labels[col], value=v, cell="%s%d" % (get_column_letter(col), rr))
                 out.append({
                     "_row": rr, "section": key, "name": name,
                     "north_star": name.startswith(S.NORTH_STAR_PREFIX.strip()),
                     "definition": definition or None, "historical_reference": hist, "last_actual": last,
+                    "actuals": series,
                 })
         return out
 
