@@ -36,27 +36,27 @@ The Growth Room and the weekly experiment loop around it.
 
 | Skill | Use it to |
 |---|---|
-| `growth:room` | Build the Growth Room from a founder interview, or validate an existing one. Start here. |
-| `growth:impact-map` | Map a KR to the people whose behavior must change, and the tests that would change it. |
-| `growth:productize` | Split delivery into product, repeatable service, customer-side and custom work, then decide what to automate or charge for. |
-| `growth:bottleneck` | Find this week's biggest funnel drop and try to disprove it before acting on it. |
-| `growth:ideas` | Generate and classify 15 experiment ideas for one behavior, then pick the top 3. |
-| `growth:hypothesis` | Turn one idea into a testable experiment: hypothesis, metrics, comparison, sample size and stop rules. |
-| `growth:score` | Rescore experiments with skeptic ICE anchors, then pick what runs next. |
-| `growth:asset` | Draft the one asset a test needs (copy, outreach, page, script, offer) plus a clean A/B variant. |
-| `growth:concierge` | Design a Wizard of Oz or Concierge test before building anything. |
-| `growth:readout` | Read a finished experiment honestly, decide what to do next, and log the learning. |
-| `growth:weekly-review` | Prepare a one-page weekly review focused on decisions, not status. |
-| `growth:feedback` | Turn feedback from every channel into themes, counted by account and linked to goals. |
-| `growth:tracking` | Define the smallest set of events that measures every KPI and behavior (15 at most). |
+| `growth:init-room` | Build the Growth Room from a founder interview, or validate an existing one. Start here. |
+| `growth:map-impact` | Map a KR to the people whose behavior must change, and the tests that would change it. |
+| `growth:productize-delivery` | Split delivery into product, repeatable service, customer-side and custom work, then decide what to automate or charge for. |
+| `growth:find-bottleneck` | Find this week's biggest funnel drop and try to disprove it before acting on it. |
+| `growth:generate-ideas` | Generate and classify 15 experiment ideas for one behavior, then pick the top 3. |
+| `growth:shape-hypothesis` | Turn one idea into a testable experiment: hypothesis, metrics, comparison, sample size and stop rules. |
+| `growth:score-experiments` | Rescore experiments with skeptic ICE anchors, then pick what runs next. |
+| `growth:build-asset` | Draft the one asset a test needs (copy, outreach, page, script, offer) plus a clean A/B variant. |
+| `growth:design-concierge` | Design a Wizard of Oz or Concierge test before building anything. |
+| `growth:read-results` | Read a finished experiment honestly, decide what to do next, and log the learning. |
+| `growth:prep-weekly-review` | Prepare a one-page weekly review focused on decisions, not status. |
+| `growth:tag-feedback` | Turn feedback from every channel into themes, counted by account and linked to goals. |
+| `growth:plan-tracking` | Define the smallest set of events that measures every KPI and behavior (15 at most). |
 
 A typical week uses them in this order:
 
 ```
-weekly-review → bottleneck → ideas → hypothesis → score → asset / concierge → readout
+prep-weekly-review → find-bottleneck → generate-ideas → shape-hypothesis → score-experiments → build-asset / design-concierge → read-results
 ```
 
-`impact-map`, `productize`, `feedback` and `tracking` feed that loop when a goal, a delivery problem, a pile of feedback or a measurement gap needs attention.
+`map-impact`, `productize-delivery`, `tag-feedback` and `plan-tracking` feed that loop when a goal, a delivery problem, a pile of feedback or a measurement gap needs attention.
 
 More plugins for other areas will be added later.
 
@@ -92,10 +92,10 @@ Without a connector, Claude builds the Growth Room as an `.xlsx` file. Upload it
 .claude-plugin/marketplace.json        the marketplace (one marketplace, several plugins)
 plugins/<area>/.claude-plugin/         plugin manifest
 plugins/<area>/skills/<skill>/         SKILL.md + references/ + scripts/ + assets/
-plugins/growth/skills/room/references/schema.md   the Growth Room contract every growth skill relies on
+plugins/growth/skills/init-room/references/schema.md   the Growth Room contract every growth skill relies on
 ```
 
-Naming rule: plugin names are short area names, and skill names do not repeat the plugin. A skill is invoked as `growth:room`, not `500-founders-growth:growth-room-builder`.
+Naming rule: plugin names are short area names, and skill names do not repeat the plugin. A skill is invoked as `growth:init-room`, not `500-founders-growth:growth-room-builder`.
 
 ## Your data
 
