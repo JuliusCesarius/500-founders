@@ -16,6 +16,22 @@ The output stays at one page plus the row.
 - One variable per experiment.
 - Read-only by default. Never overwrite founder text.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| Experiment, comparison, launch, owner | `assets/forms/input.json` with `--room room.json`. |
+| Baseline TBD or historical (Step 0) | `assets/forms/baseline.json`. |
+| The idea changes more than one variable | A choice between the split variables. Pass them with `--options`. |
+| Missing evidence or baselines (C) | An ad-hoc spec. |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Data
 
 The Growth Room (built with `growth:room`), connected or attached as .xlsx. Read it with:

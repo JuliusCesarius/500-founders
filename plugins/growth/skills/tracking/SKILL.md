@@ -16,6 +16,20 @@ The output stays at one page plus the tables.
 - Never invent current tracking. If you cannot see it, mark it unknown.
 - Read-only by default.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| Core job, platforms, current tracking, format | `assets/forms/setup.json`. |
+| Metrics to drop over 15 events | A multi-select of the candidate metrics, built with `--options`. |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Data
 
 The Growth Room, connected or attached as .xlsx. Read it with:

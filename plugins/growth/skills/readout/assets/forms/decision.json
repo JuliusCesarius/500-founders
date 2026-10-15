@@ -1,0 +1,39 @@
+{
+  "subject": "Decision",
+  "groups": [
+    {
+      "name": "decision",
+      "type": "cards",
+      "question": "My recommendation is above. What do we do?",
+      "other": false,
+      "options": [
+        {
+          "value": "Implement",
+          "subtitle": "Ship it, name the owner",
+          "icon": "ti-rocket"
+        },
+        {
+          "value": "Iterate",
+          "subtitle": "Change one variable",
+          "icon": "ti-refresh"
+        },
+        {
+          "value": "Discard",
+          "subtitle": "Log the learning",
+          "icon": "ti-trash"
+        },
+        {
+          "value": "Investigate",
+          "subtitle": "Get more data first",
+          "icon": "ti-search"
+        }
+      ]
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "question": "Anything to add to the learning?",
+      "placeholder": "Works for ICP A only"
+    }
+  ]
+}

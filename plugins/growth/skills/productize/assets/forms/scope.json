@@ -1,0 +1,31 @@
+{
+  "subject": "Delivery",
+  "groups": [
+    {
+      "name": "customers",
+      "type": "cards",
+      "multi": true,
+      "question": "Which 2 or 3 recent customers should I map?",
+      "other": true,
+      "options_from": {
+        "source": "customers"
+      }
+    },
+    {
+      "name": "evidence",
+      "type": "file",
+      "question": "Upload delivery evidence: SOWs, proposals, onboarding checklists, tracker exports or time logs.",
+      "placeholder": "or paste links or notes here"
+    },
+    {
+      "name": "names",
+      "type": "pills",
+      "question": "Should customer and people names stay in the output?",
+      "options": [
+        "Keep names",
+        "Anonymize"
+      ],
+      "other": false
+    }
+  ]
+}

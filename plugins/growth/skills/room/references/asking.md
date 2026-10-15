@@ -106,4 +106,36 @@ Use this when the environment has a multiple-choice question tool, such as `AskU
 | `range` | Slider; needs `min`, `max`, `step` and the end labels `low` and `high` |
 | `file` | Dropzone plus a paste box |
 
-`other: true` adds the "Other" option with its free-text box. The default is true for pills and cards. Ready-made specs for the Growth Room interview live in `../room/assets/forms/`.
+### Options from the Growth Room
+
+A choice group can read its options from the room instead of hard-coding them. Pass `--room room.json`, the output of `read_room.py`.
+
+```json
+{"name": "goal", "type": "cards", "question": "Which KR should I map?", "options_from": {"source": "krs"}}
+```
+
+| Source | Gives |
+|---|---|
+| `krs` | KR id, with target and owner as subtitle |
+| `experiments` | `#n` and name. Filter with `"status": ["Planning", "Live"]`. |
+| `bottleneck_weeks` | Weeks with a logged bottleneck |
+| `impact_ids` | Impact Map rows. Filter with `"kr": "KR2"`. |
+| `owners` | Distinct owners from KRs and experiments |
+| `icps` | ICP A, B and C from Core Strategy |
+| `customers` | The ICP Validation Table |
+
+- At most 8 options are shown; the rest go through "Other".
+- A group with no options in the room becomes a text question.
+- Choice groups whose options come from your own analysis (the ideas to pick, the meeting's decisions) ship with empty options. Fill them with `--options "field=A|B|C"`. The renderer refuses an empty choice group.
+
+### Ad-hoc forms
+
+The "Questions for the founder" section of any skill is also a form. Write a small spec on the fly:
+
+- one group per question
+- a choice whenever the answer is one of a few values
+- a dropzone when the answer is a file
+
+Then render it the same way.
+
+`other: true` adds the "Other" option with its free-text box. The default is true for pills and cards. Ready-made specs live in each skill's `assets/forms/`. Each skill's "Asking for input" section says which spec to use at which moment.

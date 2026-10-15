@@ -1,0 +1,82 @@
+{
+  "subject": "Asset",
+  "groups": [
+    {
+      "name": "experiment",
+      "type": "cards",
+      "question": "Which experiment needs the asset?",
+      "other": true,
+      "options_from": {
+        "source": "experiments",
+        "status": [
+          "Planning",
+          "Live"
+        ]
+      }
+    },
+    {
+      "name": "asset_type",
+      "type": "cards",
+      "question": "What should I build?",
+      "other": false,
+      "options": [
+        {
+          "value": "Outreach sequence",
+          "subtitle": "Email or LinkedIn",
+          "icon": "ti-mail"
+        },
+        {
+          "value": "Landing page",
+          "subtitle": "Shareable web page",
+          "icon": "ti-layout"
+        },
+        {
+          "value": "Demo script",
+          "subtitle": "Call flow and questions",
+          "icon": "ti-message-2"
+        },
+        {
+          "value": "Pricing or offer page",
+          "subtitle": "What's included and price",
+          "icon": "ti-receipt"
+        },
+        {
+          "value": "One-page proposal",
+          "subtitle": "Doc or slides",
+          "icon": "ti-file-text"
+        },
+        {
+          "value": "In-product message",
+          "subtitle": "One line plus CTA",
+          "icon": "ti-bell"
+        },
+        {
+          "value": "Calculator",
+          "subtitle": "Interactive tool",
+          "icon": "ti-calculator"
+        },
+        {
+          "value": "Event invite",
+          "subtitle": "Who, what, when",
+          "icon": "ti-calendar-event"
+        }
+      ]
+    },
+    {
+      "name": "brand",
+      "type": "file",
+      "question": "Brand or design guidelines, past assets that worked, or customer quotes?",
+      "placeholder": "or paste links or quotes here"
+    },
+    {
+      "name": "pretest",
+      "type": "pills",
+      "question": "Run a skeptical-buyer pre-test on both versions?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "other": false
+    }
+  ]
+}

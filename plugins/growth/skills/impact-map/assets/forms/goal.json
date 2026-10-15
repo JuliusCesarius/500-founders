@@ -1,0 +1,20 @@
+{
+  "subject": "Impact map",
+  "groups": [
+    {
+      "name": "goal",
+      "type": "cards",
+      "question": "Which KR should I map?",
+      "other": true,
+      "options_from": {
+        "source": "krs"
+      }
+    },
+    {
+      "name": "extra_context",
+      "type": "file",
+      "question": "Anything not in the sheet I should use? (call notes, CRM export, lost-deal reasons)",
+      "placeholder": "or paste notes here"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "subject": "Baseline",
+  "groups": [
+    {
+      "name": "baseline_choice",
+      "type": "cards",
+      "question": "The baseline is TBD or only a historical reference. How should I proceed?",
+      "other": false,
+      "options": [
+        {
+          "value": "Use the historical reference",
+          "subtitle": "Lower confidence, say so in the row",
+          "icon": "ti-history"
+        },
+        {
+          "value": "Measure it first",
+          "subtitle": "First step: set the baseline",
+          "icon": "ti-ruler-measure"
+        },
+        {
+          "value": "I'll give you the number",
+          "subtitle": "Type it below",
+          "icon": "ti-pencil"
+        }
+      ]
+    },
+    {
+      "name": "baseline_value",
+      "type": "text",
+      "question": "Baseline value and where it comes from",
+      "placeholder": "12% reply rate, HubSpot, Sep 1 to 30"
+    }
+  ]
+}

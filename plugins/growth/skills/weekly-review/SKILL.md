@@ -14,6 +14,21 @@ Prepares a one-page weekly growth review from the Growth Room.
 - Keep it under 350 words, excluding tables.
 - Read-only by default.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| Week and format | `assets/forms/setup.json`. |
+| After the meeting | `assets/forms/after_meeting.json`. Pass each decision's options with `--options "decision_1=A\|B"`; the same form records last week's Solved? value. |
+| Schedule it | `assets/forms/schedule.json`. Confirm the day, time and time zone before creating the schedule. |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Data
 
 The Growth Room, connected or attached as .xlsx. Every tab is used.

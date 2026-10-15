@@ -1,0 +1,39 @@
+{
+  "subject": "Bottleneck",
+  "groups": [
+    {
+      "name": "kr",
+      "type": "cards",
+      "question": "Which KR should I protect?",
+      "other": true,
+      "options": [
+        {
+          "value": "Biggest gap",
+          "label": "The KR with the biggest gap",
+          "subtitle": "I'll compute it from the sheet",
+          "icon": "ti-target-arrow"
+        }
+      ],
+      "options_from": {
+        "source": "krs"
+      }
+    },
+    {
+      "name": "weeks",
+      "type": "range",
+      "question": "How many recent weeks should I compare against the weeks before?",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "value": 4,
+      "low": "2 weeks",
+      "high": "8 weeks"
+    },
+    {
+      "name": "crm_export",
+      "type": "file",
+      "question": "Have a CRM, analytics or product export for the same period? It gives cohort-based conversion.",
+      "placeholder": "or paste where the data lives"
+    }
+  ]
+}

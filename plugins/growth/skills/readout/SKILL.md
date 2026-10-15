@@ -17,6 +17,21 @@ The output stays at one page plus the tables.
 - A disproved hypothesis is a result, not a failure. Log what it taught.
 - Read-only by default.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| Experiment, results file, design, other changes | `assets/forms/input.json` with `--room room.json`. The experiments listed are those with Status Live or Analyzing. |
+| Decide (Step 4) | `assets/forms/decision.json`, after you show your recommendation in the message text. |
+| Unverifiable checks | An ad-hoc spec with one question per check you could not verify. |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Data
 
 The Growth Room, connected or attached as .xlsx. Read it with:

@@ -1,0 +1,37 @@
+{
+  "subject": "Meeting outcome",
+  "groups": [
+    {
+      "name": "decision_1",
+      "type": "pills",
+      "question": "Decision 1: which option did you choose?",
+      "options": [],
+      "other": true
+    },
+    {
+      "name": "decision_2",
+      "type": "pills",
+      "question": "Decision 2: which option did you choose?",
+      "options": [],
+      "other": true
+    },
+    {
+      "name": "decision_3",
+      "type": "pills",
+      "question": "Decision 3: which option did you choose?",
+      "options": [],
+      "other": true
+    },
+    {
+      "name": "last_week_solved",
+      "type": "pills",
+      "question": "Was last week's bottleneck solved?",
+      "options": [
+        "Yes",
+        "Partly",
+        "No"
+      ],
+      "other": false
+    }
+  ]
+}

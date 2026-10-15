@@ -1,0 +1,36 @@
+{
+  "subject": "Idea",
+  "groups": [
+    {
+      "name": "bottleneck_week",
+      "type": "cards",
+      "question": "Which bottleneck should the ideas attack?",
+      "other": true,
+      "options_from": {
+        "source": "bottleneck_weeks"
+      }
+    },
+    {
+      "name": "impact",
+      "type": "cards",
+      "question": "Which behavior on the Impact Map?",
+      "other": true,
+      "options_from": {
+        "source": "impact_ids"
+      }
+    },
+    {
+      "name": "constraints",
+      "type": "pills",
+      "multi": true,
+      "question": "Any limits this week?",
+      "options": [
+        "No engineering",
+        "No budget",
+        "One person only",
+        "Must read out in 2 weeks"
+      ],
+      "other": true
+    }
+  ]
+}

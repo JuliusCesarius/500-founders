@@ -16,6 +16,21 @@ The output stays at one page plus the tables.
 - One bottleneck per week. If two candidates look equal, pick the one closer to the KR in the funnel and say why.
 - Read-only by default. Never overwrite past weeks.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| KR, window and data source | `assets/forms/setup.json` with `--room room.json`. It offers the KRs plus "biggest gap" as cards, a weeks slider, and a CRM export dropzone. |
+| Mixed stages or windows (Step 0) | A choice: Confirm as is / Use only source X / Stop. |
+| Data to collect (E) | An ad-hoc spec, only if confidence is low. |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Data
 
 - **Required:** the Growth Room (built with `growth:room`), connected or attached as .xlsx. Use these parts of it:

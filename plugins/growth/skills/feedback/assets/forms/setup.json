@@ -1,0 +1,60 @@
+{
+  "subject": "Feedback",
+  "groups": [
+    {
+      "name": "period",
+      "type": "cards",
+      "question": "Which period?",
+      "other": true,
+      "options": [
+        {
+          "value": "Last 7 days",
+          "subtitle": "This week's feedback",
+          "icon": "ti-calendar-week"
+        },
+        {
+          "value": "Last 30 days",
+          "subtitle": "Monthly view",
+          "icon": "ti-calendar-month"
+        },
+        {
+          "value": "Program so far",
+          "subtitle": "Since the 12-week start",
+          "icon": "ti-calendar-stats"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "type": "pills",
+      "multi": true,
+      "question": "Where does feedback come in?",
+      "options": [
+        "Support tickets",
+        "Call notes",
+        "Surveys",
+        "Chat",
+        "Sales notes",
+        "App reviews",
+        "Email"
+      ],
+      "other": true
+    },
+    {
+      "name": "files",
+      "type": "file",
+      "question": "Upload exports for the sources that aren't connected.",
+      "placeholder": "or paste feedback here"
+    },
+    {
+      "name": "account_names",
+      "type": "pills",
+      "question": "Keep account names in the output?",
+      "options": [
+        "Anonymize",
+        "Keep account names"
+      ],
+      "other": false
+    }
+  ]
+}

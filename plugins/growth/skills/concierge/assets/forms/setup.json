@@ -1,0 +1,69 @@
+{
+  "subject": "Concierge test",
+  "groups": [
+    {
+      "name": "experiment",
+      "type": "cards",
+      "question": "Which experiment is this for?",
+      "other": true,
+      "options_from": {
+        "source": "experiments",
+        "status": [
+          "Planning",
+          "Live"
+        ]
+      }
+    },
+    {
+      "name": "format",
+      "type": "cards",
+      "question": "Which format fits?",
+      "other": false,
+      "options": [
+        {
+          "value": "Concierge",
+          "subtitle": "They know a person helps; we learn the job",
+          "icon": "ti-user-heart"
+        },
+        {
+          "value": "Wizard of Oz",
+          "subtitle": "Looks automated; we test if they value it",
+          "icon": "ti-wand"
+        },
+        {
+          "value": "Not sure",
+          "subtitle": "Recommend one",
+          "icon": "ti-help"
+        }
+      ]
+    },
+    {
+      "name": "regulated",
+      "type": "pills",
+      "question": "Is this in health, finance or legal, or a market with AI disclosure rules?",
+      "options": [
+        "Yes",
+        "No",
+        "Not sure"
+      ],
+      "other": false
+    },
+    {
+      "name": "operator_hours",
+      "type": "range",
+      "question": "How many operator hours per week can the team give it?",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "value": 6,
+      "low": "1 h",
+      "high": "40 h"
+    },
+    {
+      "name": "not_building",
+      "type": "text",
+      "question": "What are we NOT building yet?",
+      "placeholder": "No dashboard, no automated scoring"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ footer. The host wires the toggles, the "Other" reveal, file upload and
 submit, so the output has no script and no style block. Pass it unchanged to
 the widget tool. Answers come back as the user's next message.
 
+--room   room.json from read_room.py; fills groups that declare "options_from"
+         (krs, experiments, bottleneck_weeks, impact_ids, owners, icps, customers)
 --omit   drop fields you already inferred (ask only what is unknown)
 --options  replace a field's options with inferred candidates, for example
            --options "company_name=DashOne|Loopr|Brigate" (turns a text field into pills)
@@ -88,9 +90,59 @@ def render_group(g, other_label):
     return "\n".join(lines)
 
 
+MAX_OPTIONS = 8
+
+
+def options_from(src, room):
+    """Options for a choice group, read from room.json (read_room.py output).
+    src: {"source": "krs|experiments|bottleneck_weeks|impact_ids|owners|icps|customers",
+          "status": ["Planning"] (experiments only), "kr": "KR2" (impact_ids only)}"""
+    kind = src["source"]
+    out = []
+    if kind == "krs":
+        for k in room.get("krs", []):
+            out.append({"value": k.get("kr_id") or k.get("Key Result (KR1, KR2...)"),
+                        "label": str(k.get("Key Result (KR1, KR2...)"))[:40],
+                        "subtitle": "Target %s | owner %s" % (k.get("Target Outcome (W12)"), k.get("Owner") or "TBD")})
+    elif kind == "experiments":
+        st = src.get("status")
+        for x in room.get("experiments", []):
+            if st and x.get("Status") not in st:
+                continue
+            out.append({"value": "#%s" % x.get("#"), "label": "#%s %s" % (x.get("#"), str(x.get("Experiment Name") or "")[:32]),
+                        "subtitle": "%s | %s" % (x.get("Status") or "-", x.get("Target Metric") or "no target metric")})
+    elif kind == "bottleneck_weeks":
+        for b in reversed(room.get("bottlenecks", {}).get("rows", [])):
+            out.append({"value": b.get("Week"), "label": b.get("Week"), "subtitle": str(b.get("Biggest Bottleneck"))[:45]})
+    elif kind == "impact_ids":
+        for r in room.get("impact_map", {}).get("rows", []):
+            if src.get("kr") and str(r.get("Goal (KR#)")).upper() != src["kr"].upper():
+                continue
+            out.append({"value": r.get("Impact ID"), "label": "%s %s" % (r.get("Impact ID"), r.get("Actor")),
+                        "subtitle": str(r.get("Behavior change"))[:45]})
+    elif kind == "owners":
+        seen = []
+        for v in [k.get("Owner") for k in room.get("krs", [])] + [x.get("Owner") for x in room.get("experiments", [])]:
+            if v and v not in seen:
+                seen.append(v)
+        out = [{"value": v} for v in seen]
+    elif kind == "icps":
+        out = [{"value": i["label"], "subtitle": str(i.get("icp"))[:45]} for i in room.get("core_strategy", {}).get("icps", [])]
+    elif kind == "customers":
+        out = [{"value": c.get("Customer / Partner"), "subtitle": str(c.get("Segment") or "")[:45]}
+               for c in room.get("core_strategy", {}).get("icp_validation", [])]
+    else:
+        raise ValueError("Unknown options source %s" % kind)
+    if len(out) > MAX_OPTIONS:
+        sys.stderr.write("Note: %s has %d options; showing the first %d, the rest go through 'Other'.\n" % (kind, len(out), MAX_OPTIONS))
+        out = out[:MAX_OPTIONS]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("spec")
+    ap.add_argument("--room", help="room.json from read_room.py, for groups with options_from")
     ap.add_argument("--omit", default="")
     ap.add_argument("--options", action="append", default=[])
     ap.add_argument("--other-label", default="Other")
@@ -101,12 +153,24 @@ def main():
     for o in args.options:
         k, v = o.split("=", 1)
         overrides[k.strip()] = [x.strip() for x in v.split("|") if x.strip()]
+    room = json.load(open(args.room)) if args.room else None
     groups = []
     for g in spec["groups"]:
         if g["name"] in omit:
             continue
+        if g.get("options_from"):
+            if room is None:
+                sys.exit('Group "%s" reads its options from the Growth Room: pass --room room.json.' % g["name"])
+            opts = options_from(g["options_from"], room)
+            if not opts:
+                sys.stderr.write('Note: no options found for "%s" in the Growth Room; it becomes a text question.\n' % g["name"])
+                g = dict(g, type="text")
+            else:
+                g = dict(g, options=list(g.get("options", [])) + opts)
         if g["name"] in overrides:
             g = dict(g, type="pills" if g.get("type") not in ("pills", "cards") else g["type"], options=overrides[g["name"]], other=True)
+        if g.get("type") in ("pills", "cards") and not g.get("options"):
+            sys.exit('Group "%s" has no options: fill them with --options "%s=A|B|C" (they come from your analysis).' % (g["name"], g["name"]))
         groups.append(g)
     if not groups:
         sys.exit("Nothing left to ask: every field was omitted. Skip the form and proceed with what you inferred.")

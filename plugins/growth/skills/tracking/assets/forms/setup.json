@@ -1,0 +1,53 @@
+{
+  "subject": "Tracking plan",
+  "groups": [
+    {
+      "name": "core_job",
+      "type": "text",
+      "question": "What core job do users do in your product, in one sentence?",
+      "placeholder": "Dispatchers publish the day's routes to drivers"
+    },
+    {
+      "name": "platforms",
+      "type": "pills",
+      "multi": true,
+      "question": "Which platforms?",
+      "options": [
+        "Web",
+        "Mobile",
+        "API",
+        "Partner app"
+      ],
+      "other": true
+    },
+    {
+      "name": "current_tracking",
+      "type": "file",
+      "question": "Upload what you track today: analytics event list, DB schema, CRM fields.",
+      "placeholder": "or name the tools (Mixpanel, Segment, HubSpot)"
+    },
+    {
+      "name": "format",
+      "type": "cards",
+      "question": "How should I deliver the plan?",
+      "other": false,
+      "options": [
+        {
+          "value": "Tables in chat",
+          "subtitle": "Default",
+          "icon": "ti-table"
+        },
+        {
+          "value": "Tracking Plan tab",
+          "subtitle": "Rows in the Growth Room",
+          "icon": "ti-file-spreadsheet"
+        },
+        {
+          "value": "Engineering spec",
+          "subtitle": "Doc for the team",
+          "icon": "ti-file-code"
+        }
+      ]
+    }
+  ]
+}

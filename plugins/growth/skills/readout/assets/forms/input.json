@@ -1,0 +1,41 @@
+{
+  "subject": "Experiment result",
+  "groups": [
+    {
+      "name": "experiment",
+      "type": "cards",
+      "question": "Which experiment finished?",
+      "other": true,
+      "options_from": {
+        "source": "experiments",
+        "status": [
+          "Live",
+          "Analyzing"
+        ]
+      }
+    },
+    {
+      "name": "results",
+      "type": "file",
+      "question": "Upload the per-unit results, including the comparison group.",
+      "placeholder": "or say where the data lives (CRM report, analytics dashboard)"
+    },
+    {
+      "name": "design",
+      "type": "pills",
+      "question": "How was it compared?",
+      "options": [
+        "A/B or holdout",
+        "Matched cohort",
+        "Before vs after"
+      ],
+      "other": true
+    },
+    {
+      "name": "other_changes",
+      "type": "textarea",
+      "question": "Did anything else change during the test? (pricing, team, launches, holidays)",
+      "placeholder": "Leave blank if nothing"
+    }
+  ]
+}

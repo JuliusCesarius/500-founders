@@ -17,6 +17,20 @@ The output stays at one page plus the tables.
 - Personal data stays out unless the founder asks otherwise.
 - Read-only by default.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| Period, sources, files, names | `assets/forms/setup.json`. |
+| Loop list owners (D) | An ad-hoc spec with one choice per waiting account, using `--options` with the owners from the sheet. |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Data
 
 The Growth Room, connected or attached as .xlsx. Read it with:

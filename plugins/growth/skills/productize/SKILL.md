@@ -17,6 +17,21 @@ The output stays at one page plus the tables.
 - Use customer and people names exactly as they appear. Anonymize them only if the founder asks.
 - Read-only by default. See "Writing to the sheet" below.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| Choose customers and evidence | `assets/forms/scope.json` with `--room room.json`. The customers come from the ICP Validation Table; it asks for files and whether to keep names. |
+| Interview, when there is no evidence | `assets/forms/customer_steps.json`, once per customer. Pass `--omit customer` when you already know the customer. |
+| Questions that change the packaging (F) | An ad-hoc spec. |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Data, in this order
 
 1. **The Growth Room** (built with `growth:room`), connected or attached as .xlsx. Read it with:

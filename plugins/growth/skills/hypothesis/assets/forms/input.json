@@ -1,0 +1,59 @@
+{
+  "subject": "Experiment",
+  "groups": [
+    {
+      "name": "experiment",
+      "type": "cards",
+      "question": "Which experiment should I shape?",
+      "other": true,
+      "options_from": {
+        "source": "experiments",
+        "status": [
+          "Planning"
+        ]
+      }
+    },
+    {
+      "name": "comparison",
+      "type": "cards",
+      "question": "Which comparison can you run?",
+      "other": false,
+      "options": [
+        {
+          "value": "Control group",
+          "subtitle": "Random A/B split, enough volume",
+          "icon": "ti-arrows-split"
+        },
+        {
+          "value": "Holdout",
+          "subtitle": "Most get it, a few don't",
+          "icon": "ti-user-minus"
+        },
+        {
+          "value": "Matched cohort",
+          "subtitle": "Compare with a past cohort",
+          "icon": "ti-users-group"
+        },
+        {
+          "value": "Before vs after",
+          "subtitle": "Few units, weakest read",
+          "icon": "ti-history"
+        }
+      ]
+    },
+    {
+      "name": "launch",
+      "type": "date",
+      "question": "When could it launch?"
+    },
+    {
+      "name": "owner",
+      "type": "pills",
+      "question": "Who owns it?",
+      "other": true,
+      "options_from": {
+        "source": "owners"
+      }
+    }
+  ]
+}

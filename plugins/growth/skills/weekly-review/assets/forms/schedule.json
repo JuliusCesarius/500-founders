@@ -1,0 +1,24 @@
+{
+  "subject": "Schedule",
+  "groups": [
+    {
+      "name": "day",
+      "type": "pills",
+      "question": "Which day should the review be ready?",
+      "options": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "other": false
+    },
+    {
+      "name": "time",
+      "type": "text",
+      "question": "At what time, and in which time zone?",
+      "placeholder": "8:00 America/Mexico_City"
+    }
+  ]
+}

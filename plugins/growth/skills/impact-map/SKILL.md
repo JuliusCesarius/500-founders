@@ -26,6 +26,21 @@ The deterministic work is done by the scripts in the `room` skill of this plugin
 - Use names exactly as they appear in the sheet. Do not add new ones.
 - The skill is read-only by default. See "Writing to the sheet" below.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| Pick the KR to map (Step 0) | `assets/forms/goal.json` with `--room room.json`. The KRs become cards; it also asks for extra context. |
+| Not a growth KR | A choice between the growth KRs from `krs`. Pass them with `--options`. |
+| Questions for the founder (E) | An ad-hoc spec: one group per question, using choices whenever the answer is one of a few values. |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Inputs
 
 1. **The Growth Room.** Use the Google Drive or Sheets connector (recommended: export it as .xlsx through Drive) or an attached .xlsx export.

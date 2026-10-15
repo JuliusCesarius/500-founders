@@ -1,0 +1,37 @@
+{
+  "subject": "Weekly review",
+  "groups": [
+    {
+      "name": "week",
+      "type": "pills",
+      "question": "Which week?",
+      "options": [
+        "Last full week"
+      ],
+      "other": true
+    },
+    {
+      "name": "format",
+      "type": "cards",
+      "question": "How should I deliver it?",
+      "other": false,
+      "options": [
+        {
+          "value": "Plain text",
+          "subtitle": "One page in chat",
+          "icon": "ti-align-left"
+        },
+        {
+          "value": "Slides",
+          "subtitle": "Short deck for the team",
+          "icon": "ti-presentation"
+        },
+        {
+          "value": "Shareable page",
+          "subtitle": "Link for the team",
+          "icon": "ti-world"
+        }
+      ]
+    }
+  ]
+}

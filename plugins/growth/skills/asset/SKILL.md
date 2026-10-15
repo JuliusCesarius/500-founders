@@ -14,6 +14,20 @@ Drafts the one asset an experiment needs, aligned to the hypothesis, the buyer's
 - Keep company and customer names exactly as they appear.
 - Read-only by default.
 
+## Asking for input
+
+Follow `../room/references/asking.md`.
+
+- **Claude apps:** render the form with `python ../room/scripts/make_form.py <spec> [--room room.json] [--omit known_fields] [--options field=A|B]`.
+- **Claude Code:** ask the same questions with the structured question tool: at most 4 questions per call, with the top 3 options and "Other".
+- **Infer first:** omit every field the context, the files or the sheet already answers.
+
+| Moment | Form |
+|---|---|
+| Experiment, asset type, brand, pre-test | `assets/forms/brief.json` with `--room room.json`. The 8 asset types are cards; brand files go in the dropzone. |
+| The variable under test is unclear (Step 0) | A choice between the candidate variables (headline, value prop, CTA, offer, price, format). |
+| "Write it" approval | `../room/assets/forms/approve.json`, after the dry-run cell list in your message. |
+
 ## Data
 
 The Growth Room, connected or attached as .xlsx. Read it with:

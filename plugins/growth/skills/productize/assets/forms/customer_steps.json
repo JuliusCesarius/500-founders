@@ -1,0 +1,39 @@
+{
+  "subject": "Delivery steps",
+  "groups": [
+    {
+      "name": "customer",
+      "type": "text",
+      "question": "Which customer is this?",
+      "placeholder": "Pilot Customer 1"
+    },
+    {
+      "name": "steps",
+      "type": "textarea",
+      "question": "List every step from signed deal to first value. One per line: step | who (role) | our hours | calendar days | what the customer had to do.",
+      "placeholder": "Kickoff call | Founder | 1.5 | 1 | Ops lead attends"
+    },
+    {
+      "name": "value_moment",
+      "type": "pills",
+      "question": "What counts as 'getting value' for this customer?",
+      "options": [
+        "Go-live",
+        "First result",
+        "First report"
+      ],
+      "other": true
+    },
+    {
+      "name": "source",
+      "type": "pills",
+      "question": "Where do these numbers come from?",
+      "options": [
+        "Time logs or tracker",
+        "Documents",
+        "Memory (ESTIMATE)"
+      ],
+      "other": false
+    }
+  ]
+}

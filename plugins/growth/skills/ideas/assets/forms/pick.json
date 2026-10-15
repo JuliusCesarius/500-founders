@@ -1,0 +1,22 @@
+{
+  "subject": "Idea selection",
+  "groups": [
+    {
+      "name": "picks",
+      "type": "pills",
+      "multi": true,
+      "question": "Which ideas should become experiment rows? (my top 3 are pre-listed; add others by number)",
+      "options": [],
+      "other": true
+    },
+    {
+      "name": "owner",
+      "type": "pills",
+      "question": "Who owns them?",
+      "other": true,
+      "options_from": {
+        "source": "owners"
+      }
+    }
+  ]
+}
