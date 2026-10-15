@@ -1,6 +1,6 @@
 ---
 name: room
-description: Create or validate a startup's Growth Room, the single Google Sheet (9 tabs) that holds strategy, ICPs, 12-week OKRs, weekly bottlenecks, KPIs, the experiments engine and cash/runway. Mode A interviews the founder and builds the workbook; Mode B audits an existing Growth Room against the schema and returns a health table, a ranked fix list and questions. Afterwards it stays on as the Growth Room analyst. Use when a founder wants to set up, build, check, audit, fix or ask questions about their Growth Room, growth dashboard, OKR + KPI + experiments sheet, or says "P0", "growth room builder", "validate my growth room". Every other skill in the growth plugin reads the Growth Room, so its structure must match the schema exactly.
+description: Create or validate a startup's Growth Room, the single Google Sheet (10 tabs) that holds strategy, ICPs, 12-week OKRs, weekly bottlenecks, KPIs, the experiments engine and cash/runway. Mode A interviews the founder and builds the workbook; Mode B audits an existing Growth Room against the schema and returns a health table, a ranked fix list and questions. Afterwards it stays on as the Growth Room analyst. Use when a founder wants to set up, build, check, audit, fix or ask questions about their Growth Room, growth dashboard, OKR + KPI + experiments sheet, or says "P0", "growth room builder", "validate my growth room". Every other skill in the growth plugin reads the Growth Room, so its structure must match the schema exactly.
 ---
 
 # Growth Room builder (create or validate)
@@ -37,7 +37,7 @@ If the founder attaches a deck, investor update, CRM export or KPI file, extract
 
 ### Step 2. One-page summary
 
-Show the founder one page with what will go in each of the 9 tabs, including each figure and its source and every field that will stay TBD. Wait for an explicit OK before building.
+Show the founder one page with what will go in each tab, including each figure and its source and every field that will stay TBD. Wait for an explicit OK before building.
 
 ### Step 3. Build
 
@@ -113,10 +113,12 @@ Stay on as the founder's Growth Room analyst:
 
 ## Files
 
-- `references/schema.md`: the exact structure of the 9 tabs (the contract with the other skills).
+- `references/schema.md`: the exact structure of the 10 tabs (the contract with the other skills).
 - `references/interview.md`: the Mode A interview rounds.
 - `references/validation.md`: the Mode B checks and how to judge each hint.
 - `scripts/build_growth_room.py`: builds the .xlsx from JSON.
 - `scripts/validate_growth_room.py`: deterministic checks on an .xlsx.
+- `scripts/read_room.py`: reads a Growth Room .xlsx into JSON, with sheet rows for citations. Every growth skill starts with this.
+- `scripts/room_write.py`: adds rows or fills empty cells from a plan JSON. It runs as a dry run by default, never overwrites, and prints paste-ready rows plus updates for a Sheets connector.
 - `scripts/room_schema.py`: the shared schema constants (change only together with `schema.md`).
 - `assets/example_input.json`: the input shape for the builder (fictional company).

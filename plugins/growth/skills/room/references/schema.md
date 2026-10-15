@@ -3,7 +3,7 @@
 This file is the contract between the `room` skill and every other skill in the growth plugin. The code version lives in `scripts/room_schema.py`; keep the two in sync.
 
 - **File name**: `[Company]_Growth Room`.
-- **Tabs**: 9, in this exact order.
+- **Tabs**: 10, in this exact order. Tabs 1–9 come from the P0 spec; tab 10 (Impact Map) is added for `growth:impact-map`. New tabs from later skills are appended at the end so existing positions never move.
 - **Cell colors**: input cells are light yellow (`FFF9C4`); formula cells are grey (`E0E0E0`) and protected with a warning in Sheets.
 
 ## 1. Core Strategy
@@ -97,10 +97,10 @@ Sections are stacked vertically. Each one starts with a bold title row in column
 
 | Columns | Group | Column headers |
 |---|---|---|
-| A–F | Idea Intake | # \| Launch Date \| Experiment Name \| Metric It May Impact \| Recommended By \| Decision |
-| G–Q | Experiment Plan | Hypothesis \| Target Metric \| Predicted Results \| Impact \| Confidence \| Ease \| ICE Score \| Priority Tier \| Status \| Owner \| Mentor Review |
-| R–T | Validation | Actual \| Result \| Notes / Learnings / Decision |
-| U–AC | Product / Tech Readiness | Product Work Required? \| What Needs to Ship? \| Product Owner \| Date Needed By \| Blockers \| Next Step \| Product Review \| Product Status \| Last Check-in |
+| A–H | Idea Intake | # \| Launch Date \| Experiment Name \| Metric It May Impact \| KR # \| Impact ID \| Recommended By \| Decision |
+| I–S | Experiment Plan | Hypothesis \| Target Metric \| Predicted Results \| Impact \| Confidence \| Ease \| ICE Score \| Priority Tier \| Status \| Owner \| Mentor Review |
+| T–V | Validation | Actual \| Result \| Notes / Learnings / Decision |
+| W–AE | Product / Tech Readiness | Product Work Required? \| What Needs to Ship? \| Product Owner \| Date Needed By \| Blockers \| Next Step \| Product Review \| Product Status \| Last Check-in |
 
 **Formulas:**
 - ICE Score = `ROUND(AVERAGE(Impact, Confidence, Ease), 1)`. It stays blank until all three are set.
@@ -114,6 +114,8 @@ Sections are stacked vertically. Each one starts with a bold title row in column
 - Product Work Required?: Yes, No, Unsure.
 - Product Status: Not Started, In Progress, Shipped, Blocked.
 - Mentor Review and Product Review: Not Reviewed, Reviewed, Changes Requested.
+
+- `KR #` holds the KR id from Founder Console ("KR2"); `Impact ID` holds an Impact Map id ("IM-03"). Both are optional, but an experiment with neither is flagged as unlinked.
 
 **Hypothesis format:** "Because we observed [evidence], we believe [change] for [segment] will move [metric] from [baseline] to [target] within [days]."
 
@@ -174,3 +176,17 @@ Every cell on this tab is calculated; there is no manual input.
 | C | Blank (the first period has no previous period) |
 | D–AB | `IFERROR((this - previous) / previous, "")` as %, blank when either period is blank |
 | AC | "Avg growth (last N periods)" |
+
+## 10. Impact Map
+
+Written by `growth:impact-map`. One row per impact: an actor whose behavior must change for a KR to move.
+
+- Row 1 headers: `Goal (KR#) | Impact ID | Actor | Actor type | Evidence (tab + row) | Behavior change | Metric | Current value | Status`.
+- Data starts in row 2 (30 pre-formatted input rows).
+- Goal: the KR id from Founder Console ("KR2").
+- Impact ID: `IM-01`, `IM-02`… unique across the whole tab, never reused.
+- Actor type dropdown: Buyer, Champion, End user, Blocker, Our team.
+- Evidence: the tab and row that support the actor ("Core Strategy row 20"), or `HYPOTHESIS`.
+- Metric: a KPIs metric, a KPI Directory metric or a Funnel Map stage, or `NOT TRACKED`.
+- Current value: a value from the sheet with its source, or `TBD`.
+- Status dropdown: Draft, Active. A map is Draft while the KR baseline is TBD.

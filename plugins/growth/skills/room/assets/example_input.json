@@ -67,6 +67,7 @@
       "launch_date": "2026-10-20",
       "name": "Pain-first outbound subject lines",
       "metric_impact": "Demos held",
+      "kr": "KR2",
       "recommended_by": "Mentor",
       "decision": "Approved",
       "hypothesis": "Because we observed a 12% reply rate on generic subject lines, we believe pain-first subject lines for ICP A will move reply rate from 12% to 18% within 21 days.",

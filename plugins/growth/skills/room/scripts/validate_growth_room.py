@@ -60,6 +60,12 @@ def norm(text):
     return re.sub(r"[^a-z0-9 ]+", " ", text.lower()).strip()
 
 
+def kr_id(text):
+    """'KR2. Demos held per week' -> 'KR2'; falls back to the normalized text."""
+    m = re.match(r"\s*(KR\s*\d+)", s(text), re.I)
+    return m.group(1).replace(" ", "").upper() if m else s(text).upper()
+
+
 def to_date(v):
     if isinstance(v, dt.datetime):
         return v.date()
@@ -142,6 +148,8 @@ class Validator(object):
         self.kpi_metrics = []    # (row, name)
         self.kr_metrics = []     # (row, metric text, kr text)
         self.exp_targets = []    # (row, target, status, name)
+        self.exp_links = []      # (row, name, kr, impact_id)
+        self.impact_ids = set()
         self.bottleneck_now = None
 
     def ws(self, name):
@@ -168,6 +176,7 @@ class Validator(object):
             ("Experiments Engine", self.experiments),
             ("Financial Control", self.finance),
             ("KPIs with % change", self.pct_tab),
+            ("Impact Map", self.impact_map),
         ]:
             if self.ws(tab) is not None:
                 fn(self.ws(tab))
@@ -463,6 +472,9 @@ class Validator(object):
                     checks.append((False, "%s: Live with no check-in in the last 7 days (%s)." % (
                         label, ci.isoformat() if ci else "none")))
             self.exp_targets.append((r, target, status, s(name)))
+            kr = s(ws.cell(row=r, column=idx["KR #"]).value)
+            im = s(ws.cell(row=r, column=idx["Impact ID"]).value)
+            self.exp_links.append((r, s(name), kr, im))
         rep.tab(ws.title, status_from(checks, any_data), [m for ok, m in checks if not ok])
 
     def finance(self, ws):
@@ -523,10 +535,45 @@ class Validator(object):
                 for col in (1, 2, S.KPI_FIRST_PERIOD_COL + 1, S.KPI_FIRST_PERIOD_COL + S.KPI_PERIODS - 1):
                     expect_formula(self.rep, ws, "%s%d" % (get_column_letter(col), r), "Calculated cell")
 
+    def impact_map(self, ws):
+        rep = self.rep
+        header_check(rep, ws, 1, S.IMPACT_MAP_COLUMNS)
+        cov = validations_cover(ws)
+        for col, label in ((4, "Actor type"), (9, "Status")):
+            if col not in cov:
+                rep.struct(ws.title, "%s2" % get_column_letter(col), "%s dropdown is missing." % label)
+        krs = {kr_id(k) for _, _, k in self.kr_metrics}
+        rows = 0
+        for r in range(2, ws.max_row + 1):
+            goal, im = s(ws.cell(row=r, column=1).value), s(ws.cell(row=r, column=2).value)
+            if not goal and not im:
+                continue
+            rows += 1
+            if not re.match(r"^%s\d{2,}$" % S.IMPACT_ID_PREFIX, im):
+                rep.qual(ws.title, "B%d" % r, 'Impact ID "%s" should look like IM-01.' % im)
+            elif im in self.impact_ids:
+                rep.qual(ws.title, "B%d" % r, "Impact ID %s is used twice." % im)
+            self.impact_ids.add(im)
+            if kr_id(goal) not in krs:
+                rep.qual(ws.title, "A%d" % r, 'Goal "%s" does not match any KR on Founder Console.' % goal)
+            at = s(ws.cell(row=r, column=4).value)
+            if at and at not in S.ACTOR_TYPES:
+                rep.qual(ws.title, "D%d" % r, 'Actor type "%s" is not one of %s.' % (at, ", ".join(S.ACTOR_TYPES)))
+        rep.tab(ws.title, COMPLETE if rows else EMPTY, [] if rows else ["No impacts mapped yet (run growth:impact-map)."])
+
     # ---- cross-tab ------------------------------------------------------
 
     def cross_checks(self):
         rep = self.rep
+        krs = {kr_id(k) for _, _, k in self.kr_metrics}
+        for r, name, kr, im in self.exp_links:
+            if not kr and not im:
+                rep.hints.append("Experiments Engine row %d (%s): no KR # or Impact ID; check if it moves any KR or the bottleneck." % (r, name[:30]))
+                continue
+            if kr and kr_id(kr) not in krs:
+                rep.qual("Experiments Engine", "row %d" % r, 'KR # "%s" does not match any KR on Founder Console.' % kr)
+            if im and self.impact_ids and im not in self.impact_ids:
+                rep.qual("Experiments Engine", "row %d" % r, "Impact ID %s is not on the Impact Map tab." % im)
         kr_text = [norm(m) + " " + norm(k) for _, m, k in self.kr_metrics]
         exp_text = [norm(t) for _, t, _, _ in self.exp_targets]
         for r, name in self.kpi_metrics:

@@ -15,6 +15,7 @@ TAB_ORDER = [
     "Financial Control",
     "Settings",
     "KPIs with % change",
+    "Impact Map",
 ]
 
 TBD = "TBD"
@@ -238,6 +239,8 @@ EXPERIMENT_GROUPS = [
         ("Launch Date", "launch_date"),
         ("Experiment Name", "name"),
         ("Metric It May Impact", "metric_impact"),
+        ("KR #", "kr"),
+        ("Impact ID", "impact_id"),
         ("Recommended By", "recommended_by"),
         ("Decision", "decision"),
     ]),
@@ -283,6 +286,63 @@ HYPOTHESIS_TEMPLATE = (
     "Because we observed [evidence], we believe [change] for [segment] will move "
     "[metric] from [baseline] to [target] within [days]."
 )
+
+def col_letter(n):
+    s = ""
+    while n:
+        n, rem = divmod(n - 1, 26)
+        s = chr(65 + rem) + s
+    return s
+
+
+def experiment_col(header):
+    """Column letter of an Experiments Engine header."""
+    for i, (h, _) in enumerate(EXPERIMENT_COLUMNS):
+        if h == header:
+            return col_letter(i + 1)
+    raise KeyError(header)
+
+
+def experiment_formulas(r):
+    """Formula cells of Experiments Engine row r, keyed by header."""
+    i, c, e = experiment_col("Impact"), experiment_col("Confidence"), experiment_col("Ease")
+    s = experiment_col("ICE Score")
+    return {
+        "ICE Score": '=IF(COUNT({i}{r},{c}{r},{e}{r})<3,"",ROUND(AVERAGE({i}{r},{c}{r},{e}{r}),1))'.format(i=i, c=c, e=e, r=r),
+        "Priority Tier": '=IF({s}{r}="","",IF({s}{r}>=8,"High",IF({s}{r}>=6,"Medium","Low")))'.format(s=s, r=r),
+    }
+
+
+EXPERIMENT_FIRST_ROW = 3
+EXPERIMENT_KEY_HEADERS = ("Experiment Name", "Hypothesis")  # a row is used if either is filled
+
+# --- Tab 10. Impact Map (written by growth:impact-map) --------------------
+
+IMPACT_MAP_COLUMNS = [
+    "Goal (KR#)",
+    "Impact ID",
+    "Actor",
+    "Actor type",
+    "Evidence (tab + row)",
+    "Behavior change",
+    "Metric",
+    "Current value",
+    "Status",
+]
+IMPACT_MAP_MIN_ROWS = 30
+ACTOR_TYPES = ["Buyer", "Champion", "End user", "Blocker", "Our team"]
+IMPACT_STATUS_OPTIONS = ["Draft", "Active"]
+IMPACT_ID_PREFIX = "IM-"
+NOT_TRACKED = "NOT TRACKED"
+HYPOTHESIS = "HYPOTHESIS"
+BUILD_LADDER = [
+    (1, "Talk"),
+    (2, "By hand"),
+    (3, "Existing tools"),
+    (4, "AI prototype"),
+    (5, "Limited release"),
+    (6, "Full build"),
+]
 
 # --- Tab 7. Financial Control ---------------------------------------------
 
@@ -334,4 +394,47 @@ def settings_cell(key):
     raise KeyError(key)
 
 
-ERROR_LITERALS = {"#VALUE!", "#REF!", "#DIV/0!", "#N/A", "#NAME?", "#NUM!", "#NULL!", "#ERROR!"}
+# --- Writable tables (used by room_write.py) ------------------------------
+
+# tab -> (header row, first data row, headers that mark a row as used)
+WRITABLE_TABS = {
+    "Experiments Engine": (2, EXPERIMENT_FIRST_ROW, EXPERIMENT_KEY_HEADERS),
+    "Impact Map": (1, 2, ("Goal (KR#)", "Impact ID")),
+    "Founder Console": (2, CONSOLE_FIRST_ROW, ("Key Result (KR1, KR2...)",)),
+    "Bottlenecks": (1, 2, ("Biggest Bottleneck",)),
+    "KPI Directory": (2, 3, ("Metric",)),
+}
+
+# tab -> {header: allowed values}
+DROPDOWNS = {
+    "Experiments Engine": {
+        "Decision": DECISION_OPTIONS,
+        "Impact": SCORE_OPTIONS,
+        "Confidence": SCORE_OPTIONS,
+        "Ease": SCORE_OPTIONS,
+        "Status": EXPERIMENT_STATUS_OPTIONS,
+        "Mentor Review": REVIEW_OPTIONS,
+        "Result": RESULT_OPTIONS,
+        "Product Work Required?": PRODUCT_WORK_OPTIONS,
+        "Product Review": REVIEW_OPTIONS,
+        "Product Status": PRODUCT_STATUS_OPTIONS,
+    },
+    "Impact Map": {"Actor type": ACTOR_TYPES, "Status": IMPACT_STATUS_OPTIONS},
+    "Founder Console": {"Focus Area": FOCUS_AREAS, "Mentor Review": REVIEW_OPTIONS, "Mid-Program Status": MID_STATUS_OPTIONS},
+    "Bottlenecks": {"Solved?": SOLVED_OPTIONS},
+    "KPI Directory": {"Type": KPI_TYPES},
+}
+
+# A row whose value in this column already exists is skipped (no duplicates on re-runs).
+UNIQUE_HEADERS = {
+    "Impact Map": "Impact ID",
+    "Experiments Engine": "Experiment Name",
+}
+
+FORMULA_HEADERS = {
+    "Experiments Engine": ("ICE Score", "Priority Tier"),
+    "Founder Console": ("Mid-Program Progress Score",),
+    "KPI Directory": ("Used In",),
+}
+
+ERROR_LITERALS ={"#VALUE!", "#REF!", "#DIV/0!", "#N/A", "#NAME?", "#NUM!", "#NULL!", "#ERROR!"}

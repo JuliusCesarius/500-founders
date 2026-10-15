@@ -4,7 +4,7 @@ Claude plugins for founders in the growth phase. The skills are split into plugi
 
 | Plugin | What it covers | Skills |
 |---|---|---|
-| `growth` | The Growth Room, one Google Sheet that holds strategy, OKRs, bottlenecks, KPIs, experiments and cash, plus the skills that read it | `growth:room` |
+| `growth` | The Growth Room, one Google Sheet that holds strategy, OKRs, bottlenecks, KPIs, experiments and cash, plus the skills that read it | `growth:room` (P0), `growth:impact-map` (P1) |
 
 More plugins for other areas will be added later.
 

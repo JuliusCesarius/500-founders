@@ -374,12 +374,8 @@ class Builder(object):
                 c = self.inp(ws, r, ci, v)
                 if key in ("launch_date", "date_needed", "last_checkin"):
                     c.number_format = DATE_FMT
-            imp, conf, ease = L["Impact"], L["Confidence"], L["Ease"]
-            self.fml(ws, r, idx["ICE Score"],
-                     '=IF(COUNT({i}{r},{c}{r},{e}{r})<3,"",ROUND(AVERAGE({i}{r},{c}{r},{e}{r}),1))'.format(i=imp, c=conf, e=ease, r=r))
-            ice = L["ICE Score"]
-            self.fml(ws, r, idx["Priority Tier"],
-                     '=IF({s}{r}="","",IF({s}{r}>=8,"High",IF({s}{r}>=6,"Medium","Low")))'.format(s=ice, r=r))
+            for h, formula in S.experiment_formulas(r).items():
+                self.fml(ws, r, idx[h], formula)
         last = first + n - 1
 
         def rng(h):
@@ -394,9 +390,21 @@ class Builder(object):
         self.dropdown(ws, S.PRODUCT_STATUS_OPTIONS, rng("Product Status"))
         self.dropdown(ws, S.REVIEW_OPTIONS, rng("Mentor Review"))
         self.dropdown(ws, S.REVIEW_OPTIONS, rng("Product Review"))
-        self.widths(ws, [5, 12, 28, 22, 18, 12, 60, 22, 22, 9, 11, 8, 9, 10, 11, 16, 16,
+        self.widths(ws, [5, 12, 28, 22, 8, 10, 18, 12, 60, 22, 22, 9, 11, 8, 9, 10, 11, 16, 16,
                          14, 18, 36, 12, 28, 16, 13, 24, 24, 15, 14, 13])
         ws.freeze_panes = "D3"
+
+    def impact_map(self):
+        ws = self.wb.create_sheet("Impact Map")
+        self.header(ws, 1, S.IMPACT_MAP_COLUMNS)
+        last = 1 + S.IMPACT_MAP_MIN_ROWS
+        for r in range(2, last + 1):
+            for c in range(1, len(S.IMPACT_MAP_COLUMNS) + 1):
+                self.inp(ws, r, c)
+        self.dropdown(ws, S.ACTOR_TYPES, "D2:D%d" % last)
+        self.dropdown(ws, S.IMPACT_STATUS_OPTIONS, "I2:I%d" % last)
+        self.widths(ws, [12, 10, 26, 12, 22, 40, 26, 16, 10])
+        ws.freeze_panes = "A2"
 
     def financial_control(self):
         ws = self.wb.create_sheet("Financial Control")
@@ -528,6 +536,7 @@ class Builder(object):
         self.financial_control()
         self.settings()
         self.kpis_pct()
+        self.impact_map()
         assert [ws.title for ws in self.wb.worksheets] == S.TAB_ORDER
         return self.wb
 
