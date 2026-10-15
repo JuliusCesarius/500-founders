@@ -18,6 +18,12 @@ TAB_ORDER = [
     "Impact Map",
 ]
 
+# Tabs added by later skills. New rooms get them; older rooms without them still
+# validate (missing optional tabs are a hint, not a structure problem), and
+# room_write.py creates them in an .xlsx on the first append.
+OPTIONAL_TABS = ["Feedback Log", "Tracking Plan"]
+ALL_TABS = TAB_ORDER + OPTIONAL_TABS
+
 TBD = "TBD"
 
 # --- Tab 1. Core Strategy -------------------------------------------------
@@ -361,6 +367,35 @@ BUILD_LADDER = [
     (6, "Full build"),
 ]
 
+# --- Tab 11. Feedback Log (written by growth:feedback) --------------------
+
+FEEDBACK_LOG_COLUMNS = [
+    "FB ID", "Date", "Channel", "Account", "Actor type", "ICP", "Type",
+    "Impact ID", "Experiment row #", "Short excerpt",
+]
+FEEDBACK_ACTOR_TYPES = ["Buyer", "Champion", "End user", "Blocker"]
+FEEDBACK_ICP_OPTIONS = ["A", "B", "C", "none"]
+FEEDBACK_TYPES = ["Problem", "Request", "Praise", "Question", "Objection"]
+FEEDBACK_ID_PREFIX = "FB-"
+
+# --- Tab 12. Tracking Plan (written by growth:tracking) -------------------
+
+TRACKING_PLAN_COLUMNS = [
+    "Event name", "When it fires", "Where it fires", "Required properties",
+    "Event-specific properties", "Metrics it feeds", "Owner",
+]
+TRACKING_WHERE_OPTIONS = ["client", "server", "partner", "CRM"]
+TRACKING_REQUIRED_PROPERTIES = [
+    "account_id", "user_id", "user_role", "plan", "icp", "partner_or_channel",
+    "experiment_id", "variant", "timestamp",
+]
+TRACKING_MAX_EVENTS = 15
+
+OPTIONAL_TAB_COLUMNS = {
+    "Feedback Log": FEEDBACK_LOG_COLUMNS,
+    "Tracking Plan": TRACKING_PLAN_COLUMNS,
+}
+
 # --- Tab 7. Financial Control ---------------------------------------------
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -417,6 +452,8 @@ def settings_cell(key):
 WRITABLE_TABS = {
     "Experiments Engine": (2, EXPERIMENT_FIRST_ROW, EXPERIMENT_KEY_HEADERS),
     "Impact Map": (1, 2, ("Goal (KR#)", "Impact ID")),
+    "Feedback Log": (1, 2, ("FB ID",)),
+    "Tracking Plan": (1, 2, ("Event name",)),
     "Founder Console": (2, CONSOLE_FIRST_ROW, ("Key Result (KR1, KR2...)",)),
     "Bottlenecks": (1, 2, ("Biggest Bottleneck",)),
     "KPI Directory": (2, 3, ("Metric",)),
@@ -437,6 +474,8 @@ DROPDOWNS = {
         "Product Status": PRODUCT_STATUS_OPTIONS,
     },
     "Impact Map": {"Actor type": ACTOR_TYPES, "Status": IMPACT_STATUS_OPTIONS},
+    "Feedback Log": {"Actor type": FEEDBACK_ACTOR_TYPES, "ICP": FEEDBACK_ICP_OPTIONS, "Type": FEEDBACK_TYPES},
+    "Tracking Plan": {"Where it fires": TRACKING_WHERE_OPTIONS},
     "Founder Console": {"Focus Area": FOCUS_AREAS, "Mentor Review": REVIEW_OPTIONS, "Mid-Program Status": MID_STATUS_OPTIONS},
     "Bottlenecks": {"Solved?": SOLVED_OPTIONS},
     "KPI Directory": {"Type": KPI_TYPES},
@@ -446,6 +485,8 @@ DROPDOWNS = {
 UNIQUE_HEADERS = {
     "Impact Map": "Impact ID",
     "Experiments Engine": "Experiment Name",
+    "Feedback Log": "FB ID",
+    "Tracking Plan": "Event name",
 }
 
 FORMULA_HEADERS = {

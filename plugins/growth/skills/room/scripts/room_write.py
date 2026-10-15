@@ -77,6 +77,7 @@ class Writer(object):
         self.cells = []      # (tab, coord, old, new)
         self.conflicts = []  # (tab, coord, existing, wanted)
         self.errors = []
+        self.created = []   # optional tabs created by this plan
         self.paste = {}      # tab -> (ordered headers, [row dicts]) for copy-paste output
 
     def headers(self, ws, header_row):
@@ -101,8 +102,12 @@ class Writer(object):
             self.errors.append("Tab %s does not accept appended rows." % tab)
             return
         if tab not in self.wb.sheetnames:
-            self.errors.append("Tab %s is missing; run growth:room Mode B first." % tab)
-            return
+            if tab not in S.OPTIONAL_TABS:
+                self.errors.append("Tab %s is missing; run growth:room Mode B first." % tab)
+                return
+            from build_growth_room import build_optional_tab, standalone_dropdown
+            build_optional_tab(self.wb.create_sheet(tab), standalone_dropdown)
+            self.created.append(tab)
         ws = self.wb[tab]
         header_row, first, keys = S.WRITABLE_TABS[tab]
         hdr = self.headers(ws, header_row)
@@ -240,6 +245,10 @@ def main():
     for block in plan.get("update", []):
         w.update(block["tab"], int(block["row"]), block.get("values", {}), block.get("reason"))
 
+    for tab in w.created:
+        print("## New tab: %s (optional tab missing from this room; it will be created with its header)." % tab)
+        print("   For a live Google Sheet: add a tab named \"%s\" with this header row first: %s\n" % (
+            tab, " | ".join(S.OPTIONAL_TAB_COLUMNS[tab])))
     print("## Planned cells (%d)" % len(w.cells))
     for tab, coord, old, new in w.cells:
         print("- %s!%s: %s -> %s" % (tab, coord, "(empty)" if empty(old) else s(old), s(new)))

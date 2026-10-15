@@ -220,6 +220,13 @@ class Reader(object):
             "rows": im_rows,
             "next_id": "%s%02d" % (S.IMPACT_ID_PREFIX, (max(nums) if nums else 0) + 1),
         }
+        ws = self.ws("Feedback Log")
+        fb = table(ws, 1, 2, ("FB ID",)) if ws is not None else []
+        fb_nums = [int(m.group(1)) for x in fb for m in [re.match(r"FB-(\d+)$", s(x.get("FB ID")))] if m]
+        doc["feedback_log"] = {"present": ws is not None, "rows": fb,
+                               "next_id": "%s%03d" % (S.FEEDBACK_ID_PREFIX, (max(fb_nums) if fb_nums else 0) + 1)}
+        ws = self.ws("Tracking Plan")
+        doc["tracking_plan"] = {"present": ws is not None, "rows": table(ws, 1, 2, ("Event name",)) if ws is not None else []}
         fc = self.ws("Financial Control")
         if fc is not None:
             rt = find_row(fc, S.RUNWAY_TITLE)

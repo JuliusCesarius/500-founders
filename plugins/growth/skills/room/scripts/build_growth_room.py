@@ -537,7 +537,9 @@ class Builder(object):
         self.settings()
         self.kpis_pct()
         self.impact_map()
-        assert [ws.title for ws in self.wb.worksheets] == S.TAB_ORDER
+        for name in S.OPTIONAL_TABS:
+            build_optional_tab(self.wb.create_sheet(name), self.dropdown)
+        assert [ws.title for ws in self.wb.worksheets] == S.ALL_TABS
         return self.wb
 
     def formula_ranges(self):
@@ -572,6 +574,30 @@ class Builder(object):
                 ranges.append(a if a == b else "%s:%s" % (a, b))
             out[tab] = ranges
         return out
+
+
+def build_optional_tab(ws, add_dropdown, rows=50):
+    """Header + pre-formatted input rows + dropdowns for an optional tab.
+    Shared with room_write.py, which creates the tab in older rooms."""
+    cols = S.OPTIONAL_TAB_COLUMNS[ws.title]
+    for i, h in enumerate(cols, start=1):
+        c = ws.cell(row=1, column=i, value=h)
+        c.fill = HEADER_FILL
+        c.font = HEADER_FONT
+        c.alignment = Alignment(wrap_text=True, vertical="center")
+        ws.column_dimensions[get_column_letter(i)].width = 40 if h in ("Short excerpt", "When it fires", "Metrics it feeds") else 18
+        for r in range(2, rows + 2):
+            ws.cell(row=r, column=i).fill = INPUT_FILL
+    for h, opts in S.DROPDOWNS.get(ws.title, {}).items():
+        L = get_column_letter(cols.index(h) + 1)
+        add_dropdown(ws, opts, "%s2:%s%d" % (L, L, rows + 1))
+    ws.freeze_panes = "A2"
+
+
+def standalone_dropdown(ws, options, cell_range):
+    dv = DataValidation(type="list", formula1='"%s"' % ",".join(options), allow_blank=True)
+    ws.add_data_validation(dv)
+    dv.add(cell_range)
 
 
 # ---- value helpers ----------------------------------------------------

@@ -162,8 +162,13 @@ class Validator(object):
                 self.rep.struct(tab, "-", "Tab is missing (or renamed).")
             elif names.index(tab) != i:
                 self.rep.struct(tab, "-", "Tab is at position %d, expected %d." % (names.index(tab) + 1, i + 1))
+        for opt in S.OPTIONAL_TABS:
+            if opt not in names:
+                self.rep.hints.append('Optional tab "%s" is missing; the skill that uses it can create it.' % opt)
+            else:
+                header_check(self.rep, self.wb[opt], 1, S.OPTIONAL_TAB_COLUMNS[opt])
         for extra in names:
-            if extra not in S.TAB_ORDER:
+            if extra not in S.ALL_TABS:
                 self.rep.struct(extra, "-", "Tab is not part of the Growth Room schema (fine if intentional).")
         self.error_values()
         self.settings_start = self.settings()

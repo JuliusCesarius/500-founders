@@ -190,3 +190,27 @@ Written by `growth:impact-map`. One row per impact: an actor whose behavior must
 - Metric: a KPIs metric, a KPI Directory metric or a Funnel Map stage, or `NOT TRACKED`.
 - Current value: a value from the sheet with its source, or `TBD`.
 - Status dropdown: Draft, Active, Retired. A map is Draft while the KR baseline is TBD; growth:readout sets Retired when a behavior is disproved.
+
+## Optional tabs (11–12)
+
+These tabs are added by later skills. A new room includes them. An older room without them still passes validation: a missing optional tab is only a hint. `room_write.py` creates a missing optional tab in an .xlsx on the first append. In a live Google Sheet, add the tab and its header row first.
+
+### 11. Feedback Log
+
+Written by `growth:feedback`.
+
+- **Row 1 headers:** `FB ID | Date | Channel | Account | Actor type | ICP | Type | Impact ID | Experiment row # | Short excerpt`
+- **FB ID:** `FB-001`, `FB-002`… Unique, never reused.
+- **Actor type** dropdown: Buyer, Champion, End user, Blocker.
+- **ICP** dropdown: A, B, C, none.
+- **Type** dropdown: Problem, Request, Praise, Question, Objection.
+- **Short excerpt:** the customer's original words, with personal data removed. Never rewritten.
+
+### 12. Tracking Plan
+
+Written by `growth:tracking`.
+
+- **Row 1 headers:** `Event name | When it fires | Where it fires | Required properties | Event-specific properties | Metrics it feeds | Owner`
+- **Event name:** `object_action` (for example `trip_created`). At most 15 events.
+- **Where it fires** dropdown: client, server, partner, CRM.
+- **Required properties** on every event: account_id, user_id, user_role, plan, icp, partner_or_channel, experiment_id, variant, timestamp.
